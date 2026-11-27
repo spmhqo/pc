@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Roadmap &amp; Bookmark Studio — Siva Prasad Mukherjee</title>
+<link rel="icon" href="spm.ico">
+<style>
+  :root {
+    --forest-deep: #26483c;
+    --sage-corporate: #5d8d7f;
+    --royal-azure: #3582be;
+    --rose-accent: #fa72dc;
+    --chartreuse-glow: #d2da7e;
+    --bg-canvas: #f2f5f4;
+    --surface-card: #ffffff;
+    --text-primary: #162923;
+    --text-muted: #4b635b;
+    --border-subtle: rgba(38, 72, 60, 0.14);
+    --shadow-card: 0 12px 30px -8px rgba(38, 72, 60, 0.14), 0 4px 10px -2px rgba(38, 72, 60, 0.06);
+    --shadow-glossy: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 32px rgba(38, 72, 60, 0.25);
+    --font-bengali: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', 'Vrinda', 'Bangla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-bengali);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(93, 141, 127, 0.12) 0%, transparent 42%),
+      radial-gradient(circle at 88% 15%, rgba(53, 130, 190, 0.10) 0%, transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(210, 218, 126, 0.14) 0%, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Glossy Corporate Header */
+  .site-header {
+    position: relative;
+    background: linear-gradient(135deg, #1b362d 0%, var(--forest-deep) 48%, #2e594a 100%);
+    color: #ffffff;
+    padding: 2.75rem 1.25rem 3.25rem;
+    box-shadow: var(--shadow-glossy);
+    border-bottom: 3px solid var(--chartreuse-glow);
+    overflow: hidden;
+  }
+
+  .site-header::before {
+    content: "";
+    position: absolute;
+    top: -45%;
+    left: -10%;
+    width: 120%;
+    height: 90%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.01) 100%);
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .header-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(210, 218, 126, 0.45);
+    color: var(--chartreuse-glow);
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .palette-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .palette-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .site-title {
+    font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    padding: 2px 4px;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .site-subtitle {
+    font-size: clamp(0.95rem, 2vw, 1.12rem);
+    font-weight: 400;
+    color: #e4efe9;
+    max-width: 780px;
+    border-radius: 6px;
+    padding: 2px 4px;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .header-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.65rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 13px;
+    color: #d6e6df;
+  }
+
+  .meta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+  }
+
+  /* Main Container */
+  .main-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: -1.6rem auto 2.5rem;
+    padding: 0 1.25rem;
+    position: relative;
+    z-index: 5;
+    flex: 1;
+  }
+
+  /* Quick Action Toolbar inside page */
+  .workspace-bar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(38, 72, 60, 0.15);
+    border-radius: 14px;
+    padding: 0.9rem 1.2rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .workspace-info {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 600;
+    color: var(--forest-deep);
+  }
+
+  .workspace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  /* Glossy Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 0.58rem 1.1rem;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 48%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.0) 100%);
+    pointer-events: none;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--forest-deep), var(--sage-corporate));
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(38, 72, 60, 0.28);
+  }
+
+  .btn-azure {
+    background: linear-gradient(135deg, #276ba0, var(--royal-azure));
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(53, 130, 190, 0.3);
+  }
+
+  .btn-chartreuse {
+    background: linear-gradient(135deg, #c2cc68, var(--chartreuse-glow));
+    color: #162923;
+    border-color: rgba(38, 72, 60, 0.2);
+    box-shadow: 0 4px 12px rgba(210, 218, 126, 0.35);
+  }
+
+  .btn-rose {
+    background: linear-gradient(135deg, #e052c1, var(--rose-accent));
+    color: #1a0916;
+    box-shadow: 0 4px 12px rgba(250, 114, 220, 0.32);
+  }
+
+  .btn-outline {
+    background: #ffffff;
+    color: var(--forest-deep);
+    border-color: rgba(38, 72, 60, 0.25);
+  }
+
+  .btn-outline:hover {
+    background: #f4f8f6;
+  }
+
+  /* Section Headings */
+  .section-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--forest-deep);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .section-title-accent {
+    width: 6px;
+    height: 22px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--rose-accent), var(--royal-azure));
+    display: inline-block;
+  }
+
+  /* Step Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1.35rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .step-card {
+    background: var(--surface-card);
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    position: relative;
+  }
+
+  .step-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px -10px rgba(38, 72, 60, 0.2);
+  }
+
+  .step-card-header {
+    background: linear-gradient(135deg, var(--forest-deep) 0%, var(--sage-corporate) 100%);
+    color: #ffffff;
+    padding: 0.85rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    position: relative;
+  }
+
+  .step-card-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 800;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    color: var(--chartreuse-glow);
+  }
+
+  .step-status-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .step-card-body {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    flex: 1;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .field-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sage-corporate);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .step-name-display {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--forest-deep);
+    line-height: 1.4;
+  }
+
+  .step-desc-display {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    white-space: pre-line;
+  }
+
+  /* Editor-only inline inputs inside cards */
+  .card-input, .card-textarea {
+    width: 100%;
+    font-family: var(--font-bengali);
+    font-size: 14px;
+    color: var(--text-primary);
+    background: #f7faf9;
+    border: 1px solid rgba(38, 72, 60, 0.22);
+    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  .card-input:focus, .card-textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--royal-azure);
+    box-shadow: 0 0 0 3px rgba(53, 130, 190, 0.18);
+  }
+
+  .card-textarea {
+    min-height: 78px;
+    resize: vertical;
+  }
+
+  .link-box-divider {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px dashed rgba(38, 72, 60, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .clickable-link-heading {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--royal-azure);
+    text-transform: uppercase;
+  }
+
+  .step-cta-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--royal-azure) 0%, #24689c 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    box-shadow: 0 5px 14px rgba(53, 130, 190, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step-cta-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .step-cta-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(53, 130, 190, 0.36);
+  }
+
+  .step-cta-btn.disabled-link {
+    background: linear-gradient(135deg, #889e97, #6d857d);
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .card-admin-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 1.15rem;
+    background: #f1f6f4;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .icon-btn-sm {
+    background: #ffffff;
+    border: 1px solid rgba(38, 72, 60, 0.2);
+    color: var(--forest-deep);
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+
+  .icon-btn-sm:hover {
+    background: var(--forest-deep);
+    color: #ffffff;
+  }
+
+  .icon-btn-danger:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #ffffff;
+  }
+
+  /* 100% Mobile Responsive Corporate Summary Table */
+  .table-section {
+    background: var(--surface-card);
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    margin-bottom: 2.25rem;
+  }
+
+  .table-header-bar {
+    background: linear-gradient(135deg, var(--forest-deep), #325f50);
+    color: #ffffff;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .table-header-bar h2 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .table-header-bar span {
+    font-size: 12px;
+    color: var(--chartreuse-glow);
+    font-weight: 600;
+  }
+
+  .responsive-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .project-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .project-table thead {
+    background: #eaf1ee;
+    color: var(--forest-deep);
+    border-bottom: 2px solid var(--sage-corporate);
+  }
+
+  .project-table th {
+    padding: 0.85rem 1rem;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .project-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  .project-table tbody tr:nth-child(even) {
+    background-color: #f8fbfa;
+  }
+
+  .project-table tbody tr:hover {
+    background-color: rgba(210, 218, 126, 0.16);
+  }
+
+  .table-step-tag {
+    display: inline-block;
+    background: var(--forest-deep);
+    color: var(--chartreuse-glow);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .table-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--royal-azure);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 0.35rem 0.75rem;
+    border-radius: 7px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: filter 0.15s;
+  }
+
+  .table-link-pill:hover {
+    filter: brightness(1.08);
+  }
+
+  /* 100% Mobile Stacked Card-Table Transformation */
+  @media (max-width: 720px) {
+    .project-table,
+    .project-table thead,
+    .project-table tbody,
+    .project-table th,
+    .project-table td,
+    .project-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    .project-table thead {
+      display: none;
+    }
+
+    .project-table tbody tr {
+      margin-bottom: 0.85rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      background: #ffffff !important;
+      padding: 0.5rem 0.75rem;
+      box-shadow: 0 3px 10px rgba(38, 72, 60, 0.06);
+    }
+
+    .project-table tbody {
+      padding: 0.75rem;
+      background: #f3f7f5;
+    }
+
+    .project-table td {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.55rem 0.25rem;
+      border-bottom: 1px dashed rgba(38, 72, 60, 0.14);
+      text-align: right;
+    }
+
+    .project-table td:last-child {
+      border-bottom: none;
+    }
+
+    .project-table td::before {
+      content: attr(data-label);
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--sage-corporate);
+      text-transform: uppercase;
+      text-align: left;
+      flex-shrink: 0;
+      max-width: 42%;
+    }
+
+    .project-table td .cell-val {
+      text-align: right;
+      word-break: break-word;
+    }
+  }
+
+  /* Corporate Footer */
+  .site-footer {
+    background: linear-gradient(135deg, #1b362d 0%, var(--forest-deep) 100%);
+    color: #e2ede8;
+    text-align: center;
+    padding: 1.5rem 1.25rem;
+    font-size: 14px;
+    border-top: 3px solid var(--rose-accent);
+    margin-top: auto;
+  }
+
+  /* ================= MAGIC VISUAL EDITOR STYLES ================= */
+  .editable-active [data-editable] {
+    outline: 1.5px dashed rgba(250, 114, 220, 0.75);
+    outline-offset: 3px;
+    cursor: text;
+  }
+
+  .editable-active [data-editable]:hover,
+  .editable-active [data-editable]:focus {
+    outline: 2px solid var(--rose-accent);
+    background-color: rgba(250, 114, 220, 0.12);
+  }
+
+  /* Floating Launcher - Always visible in both Edit & Preview Mode */
+  #edit-launch {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99998;
+    background: linear-gradient(135deg, var(--forest-deep) 0%, var(--royal-azure) 100%);
+    color: #ffffff;
+    border: 2px solid var(--chartreuse-glow);
+    border-radius: 999px;
+    padding: 0.72rem 1.25rem;
+    font-family: var(--font-bengali);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(22, 41, 35, 0.38);
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  #edit-launch:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 32px rgba(22, 41, 35, 0.48);
+  }
+
+  /* Floating Draggable Editor Panel */
+  #editor-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 350px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 90px);
+    background: #ffffff;
+    border: 1.5px solid var(--forest-deep);
+    border-radius: 16px;
+    box-shadow: 0 22px 48px rgba(22, 41, 35, 0.32);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  body.preview #editor-panel {
+    display: none !important;
+  }
+
+  body.preview #edit-launch {
+    display: inline-flex !important;
+  }
+
+  body.preview .editor-only-ui {
+    display: none !important;
+  }
+
+  .editor-drag-header {
+    background: linear-gradient(135deg, var(--forest-deep), var(--sage-corporate));
+    color: #ffffff;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .editor-drag-title {
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--chartreuse-glow);
+  }
+
+  .editor-close-btn {
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .editor-close-btn:hover {
+    background: var(--rose-accent);
+    color: #162923;
+  }
+
+  .editor-body {
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .editor-section {
+    background: #f5f9f7;
+    border: 1px solid rgba(38, 72, 60, 0.14);
+    border-radius: 11px;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .editor-section-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--forest-deep);
+    letter-spacing: 0.03em;
+  }
+
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .color-swatch-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    background: #ffffff;
+    padding: 0.4rem;
+    border-radius: 8px;
+    border: 1px solid rgba(38, 72, 60, 0.15);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .color-swatch-item input[type="color"] {
+    width: 100%;
+    height: 28px;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .toast-msg {
+    position: fixed;
+    bottom: 76px;
+    right: 20px;
+    background: var(--forest-deep);
+    color: var(--chartreuse-glow);
+    border: 1px solid var(--chartreuse-glow);
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    z-index: 100000;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .toast-msg.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 480px) {
+    #editor-panel {
+      left: 12px;
+      right: 12px;
+      top: 12px;
+      width: auto;
+    }
+    #edit-launch {
+      bottom: 14px;
+      right: 14px;
+      padding: 0.62rem 1rem;
+      font-size: 13px;
+    }
+  }
+</style>
+</head>
+<body class="editable-active">
+
+  <!-- GLOSSY CORPORATE HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top-bar">
+        <span class="brand-pill" id="brand-badge-text" data-editable="true" contenteditable="true">PROJECT BOOKMARK &amp; ROADMAP</span>
+        <div class="palette-dots" title="Couleurs aléatoires 185 Corporate Palette">
+          <span style="background:#26483c;"></span>
+          <span style="background:#5d8d7f;"></span>
+          <span style="background:#3582be;"></span>
+          <span style="background:#d2da7e;"></span>
+          <span style="background:#fa72dc;"></span>
+        </div>
+      </div>
+
+      <h1 class="site-title" id="header-title" data-editable="true" contenteditable="true">আমার প্রজেক্ট রোডম্যাপ ও বুকমার্ক তালিকা (Project Action Plan)</h1>
+      <p class="site-subtitle" id="header-subtitle" data-editable="true" contenteditable="true">প্রজেক্টটি সফলভাবে সম্পন্ন করার জন্য প্রয়োজনীয় প্রতিটি ধাপ, বিবরণ এবং গুরুত্বপূর্ণ ওয়েব লিংকসমূহ এখানে সাজানো রয়েছে।</p>
+
+      <div class="header-meta-strip">
+        <span class="meta-badge">📌 মোট ধাপ (Total Steps): <strong id="total-steps-count">2</strong></span>
+        <span class="meta-badge">🌐 অফলাইন ও মোবাইল রেসপন্সিভ (100% Responsive)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-container">
+    <!-- Editor Workspace Bar (Removed in Live Export) -->
+    <div class="workspace-bar editor-only-ui">
+      <div class="workspace-info">
+        <span>🛠️ প্রজেক্ট কার্ড এডিটর মোড চালু আছে — সরাসরি কার্ডে লিখুন বা নতুন কার্ড যোগ করুন</span>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="btn btn-chartreuse" id="btn-add-card-top">➕ Add More Card</button>
+        <button type="button" class="btn btn-outline" id="btn-preview-bar">👁️ Preview Website</button>
+        <button type="button" class="btn btn-azure" id="btn-download-top">🌐 DOWNLOAD LIVE WEBSITE</button>
+      </div>
+    </div>
+
+    <!-- Step Cards Section -->
+    <div class="section-heading-row">
+      <h2 class="section-title"><span class="section-title-accent"></span> <span id="cards-section-heading" data-editable="true" contenteditable="true">প্রজেক্টের ধাপসমূহ (Project Step Cards)</span></h2>
+      <button type="button" class="btn btn-primary editor-only-ui" id="btn-add-card-inline">➕ Add More Card</button>
+    </div>
+
+    <div class="cards-grid" id="cards-container">
+      <!-- Dynamic Step Cards Render Here -->
+    </div>
+
+    <!-- 100% Mobile Responsive Summary Table -->
+    <section class="table-section" aria-label="Project Steps Overview Table">
+      <div class="table-header-bar">
+        <h2 id="table-section-heading" data-editable="true" contenteditable="true">📊 এক নজরে সম্পূর্ণ প্রজেক্ট টেবিল (Responsive Step Index)</h2>
+        <span>Mobile &amp; Desktop Auto-Synced</span>
+      </div>
+      <div class="responsive-table-wrapper">
+        <table class="project-table">
+          <thead>
+            <tr>
+              <th>Step#</th>
+              <th>Step Name</th>
+              <th>Step Description</th>
+              <th>Clickable Link (New Window)</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body">
+            <!-- Auto-synced rows -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MANDATORY FOOTER -->
+  <footer class="site-footer">
+    Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.
+  </footer>
+
+  <!-- FLOATING LAUNCHER (ALWAYS VISIBLE IN EDIT & PREVIEW MODE) -->
+  <button type="button" id="edit-launch" title="Open Visual Editor">✏️ EDIT MY WEBSITE</button>
+
+  <!-- DRAGGABLE FLOATING VISUAL EDITOR PANEL -->
+  <aside id="editor-panel" aria-label="Visual Website Editor">
+    <div class="editor-drag-header" id="editor-drag-handle">
+      <span class="editor-drag-title">✨ MAGIC PAGE STUDIO</span>
+      <button type="button" class="editor-close-btn" id="btn-close-editor" title="Preview Mode">✕</button>
+    </div>
+
+    <div class="editor-body">
+      <!-- Mode & Card Actions -->
+      <div class="editor-section">
+        <div class="editor-section-label">⚡ QUICK ACTIONS &amp; MODE</div>
+        <button type="button" class="btn btn-chartreuse" id="btn-add-card-panel">➕ Add More Card</button>
+        <button type="button" class="btn btn-outline" id="btn-preview-panel">👁️ PREVIEW WEBSITE</button>
+      </div>
+
+      <!-- Header & Sub-header Quick Controls -->
+      <div class="editor-section">
+        <div class="editor-section-label">🏷️ HEADER &amp; SUB-HEADER</div>
+        <input type="text" class="card-input" id="input-header-title" placeholder="Header Title">
+        <textarea class="card-textarea" id="input-header-subtitle" style="min-height:56px;" placeholder="Sub-header Description"></textarea>
+      </div>
+
+      <!-- Website Colors -->
+      <div class="editor-section">
+        <div class="editor-section-label">🎨 WEBSITE COLORS (PALETTE 185)</div>
+        <div class="color-grid">
+          <label class="color-swatch-item">
+            <span>Primary</span>
+            <input type="color" id="color-primary" value="#26483c">
+          </label>
+          <label class="color-swatch-item">
+            <span>Accent</span>
+            <input type="color" id="color-accent" value="#3582be">
+          </label>
+          <label class="color-swatch-item">
+            <span>Highlight</span>
+            <input type="color" id="color-highlight" value="#d2da7e">
+          </label>
+        </div>
+        <button type="button" class="icon-btn-sm" id="btn-reset-colors">↺ Reset Couleurs aléatoires 185</button>
+      </div>
+
+      <!-- Single Live Export Download Button -->
+      <div class="editor-section" style="background: linear-gradient(135deg, rgba(38,72,60,0.08), rgba(53,130,190,0.1)); border-color: var(--royal-azure);">
+        <div class="editor-section-label">🚀 EXPORT CLEAN SINGLE HTML</div>
+        <p style="font-size:12px; color:var(--text-muted); line-height:1.45;">Generates a standalone, publish-ready <strong>index.html</strong> with all editor tools removed.</p>
+        <button type="button" class="btn btn-azure" id="btn-download-live" style="width:100%;">🌐 DOWNLOAD LIVE WEBSITE</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast-msg" id="toast-banner"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'spm_project_bookmark_studio_v1';
+
+  const DEFAULT_STATE = {
+    brandBadge: 'PROJECT BOOKMARK & ROADMAP',
+    headerTitle: 'আমার প্রজেক্ট রোডম্যাপ ও বুকমার্ক তালিকা (Project Action Plan)',
+    headerSubtitle: 'প্রজেক্টটি সফলভাবে সম্পন্ন করার জন্য প্রয়োজনীয় প্রতিটি ধাপ, বিবরণ এবং গুরুত্বপূর্ণ ওয়েব লিংকসমূহ এখানে সাজানো রয়েছে।',
+    cardsSectionHeading: 'প্রজেক্টের ধাপসমূহ (Project Step Cards)',
+    tableSectionHeading: '📊 এক নজরে সম্পূর্ণ প্রজেক্ট টেবিল (Responsive Step Index)',
+    colors: {
+      primary: '#26483c',
+      accent: '#3582be',
+      highlight: '#d2da7e'
+    },
+    steps: [
+      {
+        id: 'step-1',
+        name: 'প্রজেক্ট পরিকল্পনা ও রিসার্চ (Project Planning & Research)',
+        description: 'প্রজেক্টের মূল লক্ষ্য নির্ধারণ করা, প্রয়োজনীয় রিসোর্স সংগ্রহ করা এবং কাজের একটি প্রাথমিক রূপরেখা তৈরি করা।',
+        buttonText: 'রিসার্চ ডকুমেন্ট দেখুন (Open Resource)',
+        buttonLink: 'https://example.com'
+      },
+      {
+        id: 'step-2',
+        name: 'ডিজাইন ও ডেভেলপমেন্ট (Design & Implementation)',
+        description: 'মূল কাঠামো তৈরি করা, প্রতিটি ফিচার পরীক্ষা করা এবং চূড়ান্ত আউটপুট যাচাই করে নেওয়া।',
+        buttonText: 'ওয়ার্কস্পেস ওপেন করুন (Launch Workspace)',
+        buttonLink: 'https://example.com'
+      }
+    ]
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.steps)) {
+          return Object.assign({}, DEFAULT_STATE, parsed);
+        }
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast-banner');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function escapeHTML(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function sanitizeUrl(url) {
+    const trimmed = String(url || '').trim();
+    if (!trimmed) return '';
+    if (/^(https?:\/\/|mailto:|tel:|\/|\.\/|\.\.\/)/i.test(trimmed)) {
+      return trimmed;
+    }
+    return 'https://' + trimmed;
+  }
+
+  function applyColors() {
+    document.documentElement.style.setProperty('--forest-deep', state.colors.primary);
+    document.documentElement.style.setProperty('--royal-azure', state.colors.accent);
+    document.documentElement.style.setProperty('--chartreuse-glow', state.colors.highlight);
+    const pIn = document.getElementById('color-primary');
+    const aIn = document.getElementById('color-accent');
+    const hIn = document.getElementById('color-highlight');
+    if (pIn) pIn.value = state.colors.primary;
+    if (aIn) aIn.value = state.colors.accent;
+    if (hIn) hIn.value = state.colors.highlight;
+  }
+
+  function syncHeaderInputs() {
+    const hTitle = document.getElementById('header-title');
+    const hSub = document.getElementById('header-subtitle');
+    const bBadge = document.getElementById('brand-badge-text');
+    const cHead = document.getElementById('cards-section-heading');
+    const tHead = document.getElementById('table-section-heading');
+    const inTitle = document.getElementById('input-header-title');
+    const inSub = document.getElementById('input-header-subtitle');
+
+    if (bBadge && bBadge.textContent !== state.brandBadge) bBadge.textContent = state.brandBadge;
+    if (hTitle && hTitle.textContent !== state.headerTitle) hTitle.textContent = state.headerTitle;
+    if (hSub && hSub.textContent !== state.headerSubtitle) hSub.textContent = state.headerSubtitle;
+    if (cHead && cHead.textContent !== state.cardsSectionHeading) cHead.textContent = state.cardsSectionHeading;
+    if (tHead && tHead.textContent !== state.tableSectionHeading) tHead.textContent = state.tableSectionHeading;
+    if (inTitle && document.activeElement !== inTitle) inTitle.value = state.headerTitle;
+    if (inSub && document.activeElement !== inSub) inSub.value = state.headerSubtitle;
+  }
+
+  function renderTableOnly() {
+    const tbody = document.getElementById('summary-table-body');
+    const countEl = document.getElementById('total-steps-count');
+    if (countEl) countEl.textContent = state.steps.length;
+    if (!tbody) return;
+
+    tbody.innerHTML = state.steps.map((step, idx) => {
+      const num = idx + 1;
+      const safeUrl = sanitizeUrl(step.buttonLink);
+      const btnLabel = step.buttonText.trim() || 'Open Link';
+      const linkHtml = safeUrl
+        ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="table-link-pill">🔗 ${escapeHTML(btnLabel)} ↗</a>`
+        : `<span style="color:#7c918a; font-size:12.5px;">No link set</span>`;
+
+      return `
+        <tr>
+          <td data-label="Step#"><span class="cell-val"><span class="table-step-tag">Step #${num}</span></span></td>
+          <td data-label="Step Name"><span class="cell-val"><strong>${escapeHTML(step.name || 'Untitled Step')}</strong></span></td>
+          <td data-label="Step Description"><span class="cell-val">${escapeHTML(step.description || '—')}</span></td>
+          <td data-label="Clickable Link"><span class="cell-val">${linkHtml}</span></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderCards() {
+    const container = document.getElementById('cards-container');
+    if (!container) return;
+
+    const isPreview = document.body.classList.contains('preview');
+
+    container.innerHTML = state.steps.map((step, idx) => {
+      const num = idx + 1;
+      const safeUrl = sanitizeUrl(step.buttonLink);
+      const btnText = step.buttonText.trim() || 'Open Resource Link';
+
+      if (isPreview) {
+        return `
+          <article class="step-card">
+            <div class="step-card-header">
+              <span class="step-badge">📌 Step #${num}</span>
+              <span class="step-status-pill">BOOKMARK</span>
+            </div>
+            <div class="step-card-body">
+              <div class="field-group">
+                <span class="field-label">Step Name</span>
+                <h3 class="step-name-display">${escapeHTML(step.name || 'Untitled Step')}</h3>
+              </div>
+              <div class="field-group">
+                <span class="field-label">Step Description</span>
+                <p class="step-desc-display">${escapeHTML(step.description || '')}</p>
+              </div>
+              <div class="link-box-divider">
+                <span class="clickable-link-heading">CLICKABLE LINK (OPEN IN NEW WINDOW):</span>
+                ${safeUrl
+                  ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="step-cta-btn">🔗 ${escapeHTML(btnText)} ↗</a>`
+                  : `<span class="step-cta-btn disabled-link">🔗 No Link Configured</span>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        <article class="step-card" data-step-index="${idx}">
+          <div class="step-card-header">
+            <span class="step-badge">📌 Step #${num}</span>
+            <span class="step-status-pill">CARD ${num} OF ${state.steps.length}</span>
+          </div>
+          <div class="step-card-body">
+            <div class="field-group">
+              <label class="field-label" for="step-name-${idx}">Step Name</label>
+              <input type="text" id="step-name-${idx}" class="card-input" data-field="name" data-idx="${idx}" value="${escapeHTML(step.name)}" placeholder="ধাপের নাম লিখুন (Step Name)">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="step-desc-${idx}">Step Description</label>
+              <textarea id="step-desc-${idx}" class="card-textarea" data-field="description" data-idx="${idx}" placeholder="ধাপের বিস্তারিত বিবরণ লিখুন (Step Description)">${escapeHTML(step.description)}</textarea>
+            </div>
+
+            <div class="link-box-divider">
+              <span class="clickable-link-heading">CLICKABLE LINK (TO BE OPENED IN A NEW WINDOW):</span>
+              <div class="field-group">
+                <label class="field-label" for="step-btntext-${idx}">Button Text</label>
+                <input type="text" id="step-btntext-${idx}" class="card-input" data-field="buttonText" data-idx="${idx}" value="${escapeHTML(step.buttonText)}" placeholder="বাটনের লেখা (Button Text)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="step-btnlink-${idx}">Button Link (URL)</label>
+                <input type="url" id="step-btnlink-${idx}" class="card-input" data-field="buttonLink" data-idx="${idx}" value="${escapeHTML(step.buttonLink)}" placeholder="https://...">
+              </div>
+              <a href="${escapeHTML(safeUrl || '#')}" target="_blank" rel="noopener noreferrer" class="step-cta-btn ${safeUrl ? '' : 'disabled-link'}" id="live-preview-btn-${idx}" onclick="${safeUrl ? '' : 'return false;'}">
+                🔗 <span id="live-preview-btntext-${idx}">${escapeHTML(btnText)}</span> ↗
+              </a>
+            </div>
+          </div>
+          <div class="card-admin-controls">
+            <div>
+              <button type="button" class="icon-btn-sm" data-action="up" data-idx="${idx}" ${idx === 0 ? 'disabled style="opacity:0.45;"' : ''} title="Move Up">↑</button>
+              <button type="button" class="icon-btn-sm" data-action="down" data-idx="${idx}" ${idx === state.steps.length - 1 ? 'disabled style="opacity:0.45;"' : ''} title="Move Down">↓</button>
+            </div>
+            <button type="button" class="icon-btn-sm icon-btn-danger" data-action="delete" data-idx="${idx}" title="Remove Step">🗑️ Remove</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    renderTableOnly();
+  }
+
+  function addNewCard() {
+    const nextNum = state.steps.length + 1;
+    state.steps.push({
+      id: 'step-' + Date.now(),
+      name: `নতুন প্রজেক্ট ধাপ #${nextNum} (New Step Title)`,
+      description: 'এই ধাপে করণীয় কাজগুলোর সংক্ষিপ্ত বিবরণ ও নোট এখানে লিখুন।',
+      buttonText: 'লিংক ওপেন করুন (Open Link)',
+      buttonLink: 'https://example.com'
+    });
+    saveState();
+    renderCards();
+    showToast(`✓ Step #${nextNum} কার্ড যোগ করা হয়েছে!`);
+  }
+
+  // Event Delegation for Card Inputs & Controls
+  document.getElementById('cards-container').addEventListener('input', function(e) {
+    const target = e.target;
+    if (!target.dataset || target.dataset.idx === undefined) return;
+    const idx = parseInt(target.dataset.idx, 10);
+    const field = target.dataset.field;
+    if (!state.steps[idx] || !field) return;
+
+    state.steps[idx][field] = target.value;
+    saveState();
+
+    // Update live preview button inside card without losing input focus
+    if (field === 'buttonText') {
+      const span = document.getElementById(`live-preview-btntext-${idx}`);
+      if (span) span.textContent = target.value.trim() || 'Open Resource Link';
+    } else if (field === 'buttonLink') {
+      const btn = document.getElementById(`live-preview-btn-${idx}`);
+      const safe = sanitizeUrl(target.value);
+      if (btn) {
+        btn.href = safe || '#';
+        btn.classList.toggle('disabled-link', !safe);
+        btn.setAttribute('onclick', safe ? '' : 'return false;');
+      }
+    }
+    renderTableOnly();
+  });
+
+  document.getElementById('cards-container').addEventListener('click', function(e) {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const idx = parseInt(btn.dataset.idx, 10);
+    const action = btn.dataset.action;
+
+    if (action === 'delete') {
+      if (state.steps.length <= 1) {
+        showToast('⚠️ অন্তত একটি Step Card থাকতে হবে।');
+        return;
+      }
+      state.steps.splice(idx, 1);
+      saveState();
+      renderCards();
+      showToast('🗑️ কার্ড মুছে ফেলা হয়েছে।');
+    } else if (action === 'up' && idx > 0) {
+      const temp = state.steps[idx - 1];
+      state.steps[idx - 1] = state.steps[idx];
+      state.steps[idx] = temp;
+      saveState();
+      renderCards();
+    } else if (action === 'down' && idx < state.steps.length - 1) {
+      const temp = state.steps[idx + 1];
+      state.steps[idx + 1] = state.steps[idx];
+      state.steps[idx] = temp;
+      saveState();
+      renderCards();
+    }
+  });
+
+  // Inline ContentEditable Header Sync
+  const editableBindings = [
+    { id: 'brand-badge-text', key: 'brandBadge' },
+    { id: 'header-title', key: 'headerTitle' },
+    { id: 'header-subtitle', key: 'headerSubtitle' },
+    { id: 'cards-section-heading', key: 'cardsSectionHeading' },
+    { id: 'table-section-heading', key: 'tableSectionHeading' }
+  ];
+
+  editableBindings.forEach(item => {
+    const el = document.getElementById(item.id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      state[item.key] = el.textContent;
+      saveState();
+      syncHeaderInputs();
+    });
+    el.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, text);
+    });
+  });
+
+  document.getElementById('input-header-title').addEventListener('input', function() {
+    state.headerTitle = this.value;
+    saveState();
+    syncHeaderInputs();
+  });
+
+  document.getElementById('input-header-subtitle').addEventListener('input', function() {
+    state.headerSubtitle = this.value;
+    saveState();
+    syncHeaderInputs();
+  });
+
+  // Color Pickers
+  ['primary', 'accent', 'highlight'].forEach(key => {
+    const el = document.getElementById('color-' + key);
+    if (!el) return;
+    el.addEventListener('input', function() {
+      state.colors[key] = this.value;
+      saveState();
+      applyColors();
+    });
+  });
+
+  document.getElementById('btn-reset-colors').addEventListener('click', function() {
+    state.colors = { primary: '#26483c', accent: '#3582be', highlight: '#d2da7e' };
+    saveState();
+    applyColors();
+    showToast('🎨 Couleurs aléatoires 185 প্যালেট রিসেট হয়েছে!');
+  });
+
+  // Edit / Preview Mode Toggle (Step 4 Critical Rule)
+  function enterPreviewMode() {
+    document.body.classList.add('preview');
+    document.body.classList.remove('editable-active');
+    document.querySelectorAll('[data-editable]').forEach(el => el.setAttribute('contenteditable', 'false'));
+    renderCards();
+    showToast('👁️ Preview Mode চালু — পুনরায় এডিট করতে নিচের EDIT MY WEBSITE বাটনে ক্লিক করুন।');
+  }
+
+  function enterEditMode() {
+    document.body.classList.remove('preview');
+    document.body.classList.add('editable-active');
+    document.querySelectorAll('[data-editable]').forEach(el => el.setAttribute('contenteditable', 'true'));
+    renderCards();
+  }
+
+  document.getElementById('edit-launch').addEventListener('click', function() {
+    enterEditMode();
+    showToast('✏️ Edit Mode চালু হয়েছে!');
+  });
+
+  document.getElementById('btn-close-editor').addEventListener('click', enterPreviewMode);
+  document.getElementById('btn-preview-panel').addEventListener('click', enterPreviewMode);
+  document.getElementById('btn-preview-bar').addEventListener('click', enterPreviewMode);
+
+  // Add Card Buttons
+  document.getElementById('btn-add-card-top').addEventListener('click', addNewCard);
+  document.getElementById('btn-add-card-inline').addEventListener('click', addNewCard);
+  document.getElementById('btn-add-card-panel').addEventListener('click', addNewCard);
+
+  // Draggable Editor Panel (Mouse + Touch)
+  (function initDrag() {
+    const panel = document.getElementById('editor-panel');
+    const handle = document.getElementById('editor-drag-handle');
+    if (!panel || !handle) return;
+
+    let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+    function onStart(clientX, clientY) {
+      const rect = panel.getBoundingClientRect();
+      dragging = true;
+      startX = clientX;
+      startY = clientY;
+      origLeft = rect.left;
+      origTop = rect.top;
+      panel.style.right = 'auto';
+      panel.style.left = origLeft + 'px';
+      panel.style.top = origTop + 'px';
+    }
+
+    function onMove(clientX, clientY) {
+      if (!dragging) return;
+      const dx = clientX - startX;
+      const dy = clientY - startY;
+      const maxLeft = Math.max(8, window.innerWidth - panel.offsetWidth - 8);
+      const maxTop = Math.max(8, window.innerHeight - 60);
+      const nextLeft = Math.min(maxLeft, Math.max(8, origLeft + dx));
+      const nextTop = Math.min(maxTop, Math.max(8, origTop + dy));
+      panel.style.left = nextLeft + 'px';
+      panel.style.top = nextTop + 'px';
+    }
+
+    function onEnd() {
+      dragging = false;
+    }
+
+    handle.addEventListener('mousedown', e => {
+      if (e.target.closest('button')) return;
+      onStart(e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', onEnd);
+
+    handle.addEventListener('touchstart', e => {
+      if (e.target.closest('button')) return;
+      const t = e.touches[0];
+      onStart(t.clientX, t.clientY);
+    }, { passive: true });
+    window.addEventListener('touchmove', e => {
+      if (!dragging) return;
+      const t = e.touches[0];
+      onMove(t.clientX, t.clientY);
+    }, { passive: true });
+    window.addEventListener('touchend', onEnd);
+  })();
+
+  // Clean Live HTML Generator (Physically Removes All Editor Elements, Styles & Scripts)
+  function buildCleanLiveHTML() {
+    const cardsMarkup = state.steps.map((step, idx) => {
+      const num = idx + 1;
+      const safeUrl = sanitizeUrl(step.buttonLink);
+      const btnText = step.buttonText.trim() || 'Open Resource Link';
+      return `
+      <article class="step-card">
+        <div class="step-card-header">
+          <span class="step-badge">📌 Step #${num}</span>
+          <span class="step-status-pill">STEP ${num} OF ${state.steps.length}</span>
+        </div>
+        <div class="step-card-body">
+          <div class="field-group">
+            <span class="field-label">Step Name</span>
+            <h3 class="step-name-display">${escapeHTML(step.name || 'Untitled Step')}</h3>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Step Description</span>
+            <p class="step-desc-display">${escapeHTML(step.description || '')}</p>
+          </div>
+          <div class="link-box-divider">
+            <span class="clickable-link-heading">CLICKABLE LINK (OPEN IN NEW WINDOW):</span>
+            ${safeUrl
+              ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="step-cta-btn">🔗 ${escapeHTML(btnText)} ↗</a>`
+              : `<span class="step-cta-btn disabled-link">🔗 No Link Provided</span>`
+            }
+          </div>
+        </div>
+      </article>`;
+    }).join('\n');
+
+    const rowsMarkup = state.steps.map((step, idx) => {
+      const num = idx + 1;
+      const safeUrl = sanitizeUrl(step.buttonLink);
+      const btnText = step.buttonText.trim() || 'Open Link';
+      const linkCell = safeUrl
+        ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="table-link-pill">🔗 ${escapeHTML(btnText)} ↗</a>`
+        : `<span style="color:#7c918a;font-size:12.5px;">—</span>`;
+
+      return `
+          <tr>
+            <td data-label="Step#"><span class="cell-val"><span class="table-step-tag">Step #${num}</span></span></td>
+            <td data-label="Step Name"><span class="cell-val"><strong>${escapeHTML(step.name || 'Untitled Step')}</strong></span></td>
+            <td data-label="Step Description"><span class="cell-val">${escapeHTML(step.description || '—')}</span></td>
+            <td data-label="Clickable Link"><span class="cell-val">${linkCell}</span></td>
+          </tr>`;
+    }).join('\n');
+
+    return `<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHTML(state.headerTitle)}</title>
+<link rel="icon" href="spm.ico">
+<style>
+  :root {
+    --forest-deep: ${escapeHTML(state.colors.primary)};
+    --sage-corporate: #5d8d7f;
+    --royal-azure: ${escapeHTML(state.colors.accent)};
+    --rose-accent: #fa72dc;
+    --chartreuse-glow: ${escapeHTML(state.colors.highlight)};
+    --bg-canvas: #f2f5f4;
+    --surface-card: #ffffff;
+    --text-primary: #162923;
+    --text-muted: #4b635b;
+    --border-subtle: rgba(38, 72, 60, 0.14);
+    --shadow-card: 0 12px 30px -8px rgba(38, 72, 60, 0.14), 0 4px 10px -2px rgba(38, 72, 60, 0.06);
+    --shadow-glossy: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 32px rgba(38, 72, 60, 0.25);
+    --font-bengali: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', 'Vrinda', 'Bangla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-bengali);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(93, 141, 127, 0.12) 0%, transparent 42%),
+      radial-gradient(circle at 88% 15%, rgba(53, 130, 190, 0.10) 0%, transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(210, 218, 126, 0.14) 0%, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  .site-header {
+    position: relative;
+    background: linear-gradient(135deg, #1b362d 0%, var(--forest-deep) 48%, #2e594a 100%);
+    color: #ffffff;
+    padding: 2.75rem 1.25rem 3.25rem;
+    box-shadow: var(--shadow-glossy);
+    border-bottom: 3px solid var(--chartreuse-glow);
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: "";
+    position: absolute;
+    top: -45%;
+    left: -10%;
+    width: 120%;
+    height: 90%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.01) 100%);
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .header-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(210, 218, 126, 0.45);
+    color: var(--chartreuse-glow);
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .palette-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .palette-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .site-title {
+    font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+    font-weight: 800;
+    line-height: 1.25;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+  .site-subtitle {
+    font-size: clamp(0.95rem, 2vw, 1.12rem);
+    color: #e4efe9;
+    max-width: 780px;
+  }
+  .header-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.65rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 13px;
+    color: #d6e6df;
+  }
+  .meta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+  }
+  .main-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: -1.4rem auto 2.5rem;
+    padding: 0 1.25rem;
+    position: relative;
+    z-index: 5;
+    flex: 1;
+  }
+  .section-heading-row {
+    margin-bottom: 1.15rem;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 0.85rem 1.15rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+  .section-title {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--forest-deep);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .section-title-accent {
+    width: 6px;
+    height: 22px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--rose-accent), var(--royal-azure));
+    display: inline-block;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1.35rem;
+    margin-bottom: 2.5rem;
+  }
+  .step-card {
+    background: var(--surface-card);
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .step-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px -10px rgba(38, 72, 60, 0.2);
+  }
+  .step-card-header {
+    background: linear-gradient(135deg, var(--forest-deep) 0%, var(--sage-corporate) 100%);
+    color: #ffffff;
+    padding: 0.85rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .step-card-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .step-badge {
+    font-weight: 800;
+    font-size: 13.5px;
+    color: var(--chartreuse-glow);
+  }
+  .step-status-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+  .step-card-body {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    flex: 1;
+  }
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .field-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sage-corporate);
+  }
+  .step-name-display {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--forest-deep);
+    line-height: 1.4;
+  }
+  .step-desc-display {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    white-space: pre-line;
+  }
+  .link-box-divider {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px dashed rgba(38, 72, 60, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .clickable-link-heading {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--royal-azure);
+    text-transform: uppercase;
+  }
+  .step-cta-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--royal-azure) 0%, #24689c 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    box-shadow: 0 5px 14px rgba(53, 130, 190, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .step-cta-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .step-cta-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(53, 130, 190, 0.36);
+  }
+  .step-cta-btn.disabled-link {
+    background: #7e948d;
+    box-shadow: none;
+    cursor: default;
+  }
+  .table-section {
+    background: var(--surface-card);
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    margin-bottom: 2.25rem;
+  }
+  .table-header-bar {
+    background: linear-gradient(135deg, var(--forest-deep), #325f50);
+    color: #ffffff;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .table-header-bar h2 {
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+  .table-header-bar span {
+    font-size: 12px;
+    color: var(--chartreuse-glow);
+    font-weight: 600;
+  }
+  .responsive-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .project-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+  }
+  .project-table thead {
+    background: #eaf1ee;
+    color: var(--forest-deep);
+    border-bottom: 2px solid var(--sage-corporate);
+  }
+  .project-table th {
+    padding: 0.85rem 1rem;
+    font-weight: 800;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .project-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+  .project-table tbody tr:nth-child(even) {
+    background-color: #f8fbfa;
+  }
+  .project-table tbody tr:hover {
+    background-color: rgba(210, 218, 126, 0.16);
+  }
+  .table-step-tag {
+    display: inline-block;
+    background: var(--forest-deep);
+    color: var(--chartreuse-glow);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .table-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--royal-azure);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 0.35rem 0.75rem;
+    border-radius: 7px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .project-table, .project-table thead, .project-table tbody, .project-table th, .project-table td, .project-table tr {
+      display: block;
+      width: 100%;
+    }
+    .project-table thead { display: none; }
+    .project-table tbody { padding: 0.75rem; background: #f3f7f5; }
+    .project-table tbody tr {
+      margin-bottom: 0.85rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      background: #ffffff !important;
+      padding: 0.5rem 0.75rem;
+      box-shadow: 0 3px 10px rgba(38, 72, 60, 0.06);
+    }
+    .project-table td {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.55rem 0.25rem;
+      border-bottom: 1px dashed rgba(38, 72, 60, 0.14);
+      text-align: right;
+    }
+    .project-table td:last-child { border-bottom: none; }
+    .project-table td::before {
+      content: attr(data-label);
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--sage-corporate);
+      text-transform: uppercase;
+      text-align: left;
+      flex-shrink: 0;
+      max-width: 42%;
+    }
+    .project-table td .cell-val { text-align: right; word-break: break-word; }
+  }
+  .site-footer {
+    background: linear-gradient(135deg, #1b362d 0%, var(--forest-deep) 100%);
+    color: #e2ede8;
+    text-align: center;
+    padding: 1.5rem 1.25rem;
+    font-size: 14px;
+    border-top: 3px solid var(--rose-accent);
+    margin-top: auto;
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top-bar">
+        <span class="brand-pill">${escapeHTML(state.brandBadge)}</span>
+        <div class="palette-dots">
+          <span style="background:#26483c;"></span>
+          <span style="background:#5d8d7f;"></span>
+          <span style="background:#3582be;"></span>
+          <span style="background:#d2da7e;"></span>
+          <span style="background:#fa72dc;"></span>
+        </div>
+      </div>
+      <h1 class="site-title">${escapeHTML(state.headerTitle)}</h1>
+      <p class="site-subtitle">${escapeHTML(state.headerSubtitle)}</p>
+      <div class="header-meta-strip">
+        <span class="meta-badge">📌 মোট ধাপ (Total Steps): <strong>${state.steps.length}</strong></span>
+        <span class="meta-badge">🌐 অফলাইন ও মোবাইল রেসপন্সিভ (100% Responsive)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="section-heading-row">
+      <h2 class="section-title"><span class="section-title-accent"></span> ${escapeHTML(state.cardsSectionHeading)}</h2>
+    </div>
+
+    <div class="cards-grid">
+${cardsMarkup}
+    </div>
+
+    <section class="table-section" aria-label="Project Steps Overview Table">
+      <div class="table-header-bar">
+        <h2>${escapeHTML(state.tableSectionHeading)}</h2>
+        <span>Total Steps: ${state.steps.length}</span>
+      </div>
+      <div class="responsive-table-wrapper">
+        <table class="project-table">
+          <thead>
+            <tr>
+              <th>Step#</th>
+              <th>Step Name</th>
+              <th>Step Description</th>
+              <th>Clickable Link (New Window)</th>
+            </tr>
+          </thead>
+          <tbody>
+${rowsMarkup}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Copyright &copy; <script>document.write(new Date().getFullYear())<\/script> Siva Prasad Mukherjee. All Rights Reserved.
+  </footer>
+</body>
+</html>`;
+  }
+
+  function downloadLiveWebsite() {
+    try {
+      const htmlString = buildCleanLiveHTML();
+      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('🌐 index.html ডাউনলোড শুরু হয়েছে!');
+    } catch (err) {
+      showToast('❌ ডাউনলোড ব্যর্থ হয়েছে: ' + (err && err.message ? err.message : 'Unknown error'));
+    }
+  }
+
+  document.getElementById('btn-download-live').addEventListener('click', downloadLiveWebsite);
+  document.getElementById('btn-download-top').addEventListener('click', downloadLiveWebsite);
+
+  // Initial Render
+  applyColors();
+  syncHeaderInputs();
+  renderCards();
+})();
+</script>
+</body>
+</html>
