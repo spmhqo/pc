@@ -72,7 +72,7 @@
   }
 
   .header-inner {
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
     position: relative;
     z-index: 2;
@@ -150,7 +150,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
+    gap: 0.85rem;
     margin-top: 0.65rem;
     padding-top: 0.85rem;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -162,15 +162,15 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(255, 255, 255, 0.08);
-    padding: 0.25rem 0.7rem;
+    background: rgba(255, 255, 255, 0.09);
+    padding: 0.28rem 0.75rem;
     border-radius: 6px;
   }
 
   /* Main Container */
   .main-container {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1140px;
     margin: -1.6rem auto 2.5rem;
     padding: 0 1.25rem;
     position: relative;
@@ -180,33 +180,180 @@
 
   /* Quick Action Toolbar inside page */
   .workspace-bar {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(38, 72, 60, 0.15);
+    border: 1px solid rgba(38, 72, 60, 0.16);
     border-radius: 14px;
-    padding: 0.9rem 1.2rem;
+    padding: 0.95rem 1.2rem;
     box-shadow: var(--shadow-card);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.85rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
   }
 
   .workspace-info {
     display: flex;
-    align-items: center;
-    gap: 0.65rem;
+    flex-direction: column;
+    gap: 0.15rem;
     font-weight: 600;
     color: var(--forest-deep);
+  }
+
+  .workspace-hint {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
   }
 
   .workspace-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.55rem;
+  }
+
+  /* Section Manager Bar */
+  .section-manager-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 5px solid var(--rose-accent);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .section-manager-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .section-manager-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--forest-deep);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .add-section-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    max-width: 520px;
+  }
+
+  .add-section-form input {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .section-pills-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .section-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #f1f6f4;
+    border: 1px solid rgba(38, 72, 60, 0.2);
+    border-radius: 999px;
+    padding: 0.3rem 0.45rem 0.3rem 0.8rem;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--forest-deep);
+  }
+
+  .section-chip-count {
+    background: var(--forest-deep);
+    color: var(--chartreuse-glow);
+    font-size: 11px;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+  }
+
+  .section-chip-btn {
+    background: #ffffff;
+    border: 1px solid rgba(38, 72, 60, 0.18);
+    color: var(--forest-deep);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .section-chip-btn:hover {
+    background: var(--royal-azure);
+    color: #ffffff;
+    border-color: var(--royal-azure);
+  }
+
+  .section-chip-btn.del:hover {
+    background: #b91c1c;
+    color: #ffffff;
+    border-color: #b91c1c;
+  }
+
+  /* Quick Section Jump Bar (Visible in Live & Preview too when >1 section) */
+  .section-nav-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 0.65rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .section-nav-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--sage-corporate);
+    margin-right: 0.25rem;
+  }
+
+  .section-jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #eef4f1;
+    color: var(--forest-deep);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0.32rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(38, 72, 60, 0.16);
+    transition: all 0.16s ease;
+  }
+
+  .section-jump-link:hover {
+    background: var(--forest-deep);
+    color: var(--chartreuse-glow);
   }
 
   /* Glossy Buttons */
@@ -218,7 +365,7 @@
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 700;
-    padding: 0.58rem 1.1rem;
+    padding: 0.56rem 1.05rem;
     border-radius: 9px;
     border: 1px solid transparent;
     cursor: pointer;
@@ -284,7 +431,21 @@
     background: #f4f8f6;
   }
 
-  /* Section Headings */
+  /* Section Block Wrapper for Cards */
+  .roadmap-section-block {
+    margin-bottom: 2.25rem;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(38, 72, 60, 0.11);
+    border-radius: 18px;
+    padding: 1.25rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .roadmap-section-block.drag-over-section {
+    border: 2px dashed var(--royal-azure);
+    background: rgba(53, 130, 190, 0.08);
+  }
+
   .section-heading-row {
     display: flex;
     flex-wrap: wrap;
@@ -292,10 +453,12 @@
     justify-content: space-between;
     gap: 0.75rem;
     margin-bottom: 1.15rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(38, 72, 60, 0.12);
   }
 
   .section-title {
-    font-size: 1.25rem;
+    font-size: 1.22rem;
     font-weight: 800;
     color: var(--forest-deep);
     display: flex;
@@ -309,14 +472,35 @@
     border-radius: 4px;
     background: linear-gradient(180deg, var(--rose-accent), var(--royal-azure));
     display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .section-count-tag {
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--forest-deep);
+    color: var(--chartreuse-glow);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
   }
 
   /* Step Cards Grid */
   .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 1.35rem;
-    margin-bottom: 2.5rem;
+    gap: 1.3rem;
+    min-height: 70px;
+  }
+
+  .empty-section-placeholder {
+    grid-column: 1 / -1;
+    border: 1.5px dashed rgba(38, 72, 60, 0.25);
+    border-radius: 12px;
+    padding: 1.4rem;
+    text-align: center;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 13.5px;
   }
 
   .step-card {
@@ -327,7 +511,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
     position: relative;
   }
 
@@ -336,15 +520,34 @@
     box-shadow: 0 18px 36px -10px rgba(38, 72, 60, 0.2);
   }
 
+  .step-card.dragging-card {
+    opacity: 0.45;
+    transform: scale(0.98);
+    border: 2px dashed var(--rose-accent);
+  }
+
+  .step-card.drag-over-card {
+    border: 2px solid var(--royal-azure);
+    box-shadow: 0 0 0 4px rgba(53, 130, 190, 0.22);
+  }
+
   .step-card-header {
     background: linear-gradient(135deg, var(--forest-deep) 0%, var(--sage-corporate) 100%);
     color: #ffffff;
-    padding: 0.85rem 1.15rem;
+    padding: 0.82rem 1.1rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
     position: relative;
+  }
+
+  .step-card-header.draggable-header {
+    cursor: grab;
+  }
+
+  .step-card-header.draggable-header:active {
+    cursor: grabbing;
   }
 
   .step-card-header::after {
@@ -365,6 +568,20 @@
     color: var(--chartreuse-glow);
   }
 
+  .drag-grip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-right: 4px;
+    title: "Drag to rearrange";
+  }
+
   .step-status-pill {
     font-size: 11px;
     font-weight: 700;
@@ -373,20 +590,24 @@
     background: rgba(255, 255, 255, 0.16);
     color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.22);
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .step-card-body {
-    padding: 1.2rem;
+    padding: 1.15rem;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.8rem;
     flex: 1;
   }
 
   .field-group {
     display: flex;
     flex-direction: column;
-    gap: 0.28rem;
+    gap: 0.25rem;
   }
 
   .field-label {
@@ -415,7 +636,7 @@
   }
 
   /* Editor-only inline inputs inside cards */
-  .card-input, .card-textarea {
+  .card-input, .card-textarea, .card-select {
     width: 100%;
     font-family: var(--font-bengali);
     font-size: 14px;
@@ -423,11 +644,11 @@
     background: #f7faf9;
     border: 1px solid rgba(38, 72, 60, 0.22);
     border-radius: 8px;
-    padding: 0.5rem 0.7rem;
+    padding: 0.48rem 0.7rem;
     transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
   }
 
-  .card-input:focus, .card-textarea:focus {
+  .card-input:focus, .card-textarea:focus, .card-select:focus {
     outline: none;
     background: #ffffff;
     border-color: var(--royal-azure);
@@ -435,17 +656,17 @@
   }
 
   .card-textarea {
-    min-height: 78px;
+    min-height: 74px;
     resize: vertical;
   }
 
   .link-box-divider {
     margin-top: auto;
-    padding-top: 0.85rem;
+    padding-top: 0.8rem;
     border-top: 1px dashed rgba(38, 72, 60, 0.18);
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.6rem;
   }
 
   .clickable-link-heading {
@@ -462,7 +683,7 @@
     color: #ffffff;
     font-weight: 700;
     font-size: 14px;
-    padding: 0.65rem 1rem;
+    padding: 0.62rem 1rem;
     border-radius: 10px;
     text-align: center;
     text-decoration: none;
@@ -501,20 +722,27 @@
 
   .card-admin-controls {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.6rem 1.15rem;
+    gap: 0.45rem;
+    padding: 0.6rem 1.1rem;
     background: #f1f6f4;
     border-top: 1px solid var(--border-subtle);
   }
 
+  .reorder-btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
   .icon-btn-sm {
     background: #ffffff;
-    border: 1px solid rgba(38, 72, 60, 0.2);
+    border: 1px solid rgba(38, 72, 60, 0.22);
     color: var(--forest-deep);
     border-radius: 6px;
-    padding: 0.3rem 0.6rem;
+    padding: 0.28rem 0.55rem;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -522,18 +750,23 @@
     transition: all 0.15s;
   }
 
-  .icon-btn-sm:hover {
+  .icon-btn-sm:hover:not(:disabled) {
     background: var(--forest-deep);
     color: #ffffff;
   }
 
-  .icon-btn-danger:hover {
-    background: #b91c1c;
-    border-color: #b91c1c;
-    color: #ffffff;
+  .icon-btn-sm:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 
-  /* 100% Mobile Responsive Corporate Summary Table */
+  .icon-btn-danger:hover {
+    background: #b91c1c !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+  }
+
+  /* 100% Mobile Responsive Corporate Summary Table with Auto-Inserted Section Group Headers */
   .table-section {
     background: var(--surface-card);
     border-radius: 16px;
@@ -598,12 +831,58 @@
     vertical-align: top;
   }
 
-  .project-table tbody tr:nth-child(even) {
+  .project-table tbody tr.data-row:nth-child(even) {
     background-color: #f8fbfa;
   }
 
-  .project-table tbody tr:hover {
+  .project-table tbody tr.data-row:hover {
     background-color: rgba(210, 218, 126, 0.16);
+  }
+
+  /* Auto-Inserted Section Group Row in Table */
+  .project-table tbody tr.table-section-group-row td {
+    background: linear-gradient(90deg, rgba(38, 72, 60, 0.11) 0%, rgba(93, 141, 127, 0.08) 65%, rgba(250, 114, 220, 0.09) 100%);
+    border-top: 2px solid var(--sage-corporate);
+    border-bottom: 1.5px solid rgba(38, 72, 60, 0.22);
+    padding: 0.7rem 1rem;
+    font-weight: 800;
+    color: var(--forest-deep);
+  }
+
+  .table-section-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .table-section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--forest-deep);
+  }
+
+  .table-section-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--rose-accent);
+    border: 1.5px solid var(--forest-deep);
+    display: inline-block;
+  }
+
+  .table-section-meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sage-corporate);
+    background: #ffffff;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(38, 72, 60, 0.16);
   }
 
   .table-step-tag {
@@ -652,7 +931,34 @@
       display: none;
     }
 
-    .project-table tbody tr {
+    .project-table tbody {
+      padding: 0.75rem;
+      background: #f3f7f5;
+    }
+
+    .project-table tbody tr.table-section-group-row {
+      margin: 0.9rem 0 0.6rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--sage-corporate);
+    }
+
+    .project-table tbody tr.table-section-group-row:first-child {
+      margin-top: 0;
+    }
+
+    .project-table tbody tr.table-section-group-row td {
+      display: block;
+      text-align: left;
+      border: none;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .project-table tbody tr.table-section-group-row td::before {
+      display: none;
+    }
+
+    .project-table tbody tr.data-row {
       margin-bottom: 0.85rem;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
@@ -661,12 +967,7 @@
       box-shadow: 0 3px 10px rgba(38, 72, 60, 0.06);
     }
 
-    .project-table tbody {
-      padding: 0.75rem;
-      background: #f3f7f5;
-    }
-
-    .project-table td {
+    .project-table tbody tr.data-row td {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -676,11 +977,11 @@
       text-align: right;
     }
 
-    .project-table td:last-child {
+    .project-table tbody tr.data-row td:last-child {
       border-bottom: none;
     }
 
-    .project-table td::before {
+    .project-table tbody tr.data-row td::before {
       content: attr(data-label);
       font-weight: 800;
       font-size: 12px;
@@ -691,7 +992,7 @@
       max-width: 42%;
     }
 
-    .project-table td .cell-val {
+    .project-table tbody tr.data-row td .cell-val {
       text-align: right;
       word-break: break-word;
     }
@@ -753,7 +1054,7 @@
     position: fixed;
     top: 20px;
     right: 20px;
-    width: 350px;
+    width: 355px;
     max-width: calc(100vw - 24px);
     max-height: calc(100vh - 90px);
     background: #ffffff;
@@ -824,7 +1125,7 @@
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 0.95rem;
+    gap: 0.9rem;
   }
 
   .editor-section {
@@ -929,9 +1230,10 @@
       </div>
 
       <h1 class="site-title" id="header-title" data-editable="true" contenteditable="true">আমার প্রজেক্ট রোডম্যাপ ও বুকমার্ক তালিকা (Project Action Plan)</h1>
-      <p class="site-subtitle" id="header-subtitle" data-editable="true" contenteditable="true">প্রজেক্টটি সফলভাবে সম্পন্ন করার জন্য প্রয়োজনীয় প্রতিটি ধাপ, বিবরণ এবং গুরুত্বপূর্ণ ওয়েব লিংকসমূহ এখানে সাজানো রয়েছে।</p>
+      <p class="site-subtitle" id="header-subtitle" data-editable="true" contenteditable="true">প্রজেক্টটি সফলভাবে সম্পন্ন করার জন্য প্রয়োজনীয় প্রতিটি সেকশন, ধাপ, বিবরণ এবং গুরুত্বপূর্ণ ওয়েব লিংকসমূহ এখানে সাজানো রয়েছে।</p>
 
       <div class="header-meta-strip">
+        <span class="meta-badge">📂 মোট সেকশন (Sections): <strong id="total-sections-count">2</strong></span>
         <span class="meta-badge">📌 মোট ধাপ (Total Steps): <strong id="total-steps-count">2</strong></span>
         <span class="meta-badge">🌐 অফলাইন ও মোবাইল রেসপন্সিভ (100% Responsive)</span>
       </div>
@@ -943,7 +1245,8 @@
     <!-- Editor Workspace Bar (Removed in Live Export) -->
     <div class="workspace-bar editor-only-ui">
       <div class="workspace-info">
-        <span>🛠️ প্রজেক্ট কার্ড এডিটর মোড চালু আছে — সরাসরি কার্ডে লিখুন বা নতুন কার্ড যোগ করুন</span>
+        <span>🛠️ প্রজেক্ট কার্ড ও সেকশন স্টুডিও চালু আছে</span>
+        <span class="workspace-hint">কার্ডের উপরের বার ড্র্যাগ করে বা ↑ ↓ বাটন দিয়ে রি-অ্যারেঞ্জ করুন; নিচের টেবিলে প্রতিটি সেকশন অনুযায়ী অটো-ইনসার্ট হবে।</span>
       </div>
       <div class="workspace-actions">
         <button type="button" class="btn btn-chartreuse" id="btn-add-card-top">➕ Add More Card</button>
@@ -952,21 +1255,35 @@
       </div>
     </div>
 
-    <!-- Step Cards Section -->
-    <div class="section-heading-row">
-      <h2 class="section-title"><span class="section-title-accent"></span> <span id="cards-section-heading" data-editable="true" contenteditable="true">প্রজেক্টের ধাপসমূহ (Project Step Cards)</span></h2>
-      <button type="button" class="btn btn-primary editor-only-ui" id="btn-add-card-inline">➕ Add More Card</button>
+    <!-- Section Creation & Management Panel (Removed in Live Export) -->
+    <section class="section-manager-card editor-only-ui" aria-label="Manage Project Sections">
+      <div class="section-manager-top">
+        <div class="section-manager-title">🗂️ বিভিন্ন সেকশন তৈরি ও পরিচালনা করুন (Create &amp; Organize Sections)</div>
+        <div class="add-section-form">
+          <input type="text" class="card-input" id="new-section-name-input" placeholder="নতুন সেকশনের নাম লিখুন (যেমন: Phase 3 - Launch &amp; Marketing)">
+          <button type="button" class="btn btn-rose" id="btn-create-section">➕ Add Section</button>
+        </div>
+      </div>
+      <div class="section-pills-list" id="section-pills-container">
+        <!-- Dynamic Section Chips -->
+      </div>
+    </section>
+
+    <!-- Quick Section Jump Navigation -->
+    <nav class="section-nav-strip" id="section-jump-nav" aria-label="Section Quick Navigation">
+      <!-- Dynamic Section Links -->
+    </nav>
+
+    <!-- Grouped Sections & Dynamic Step Cards Container -->
+    <div id="sections-and-cards-container">
+      <!-- Dynamic Sections & Step Cards Render Here -->
     </div>
 
-    <div class="cards-grid" id="cards-container">
-      <!-- Dynamic Step Cards Render Here -->
-    </div>
-
-    <!-- 100% Mobile Responsive Summary Table -->
+    <!-- 100% Mobile Responsive Summary Table with Auto-Inserted Section Group Headers -->
     <section class="table-section" aria-label="Project Steps Overview Table">
       <div class="table-header-bar">
-        <h2 id="table-section-heading" data-editable="true" contenteditable="true">📊 এক নজরে সম্পূর্ণ প্রজেক্ট টেবিল (Responsive Step Index)</h2>
-        <span>Mobile &amp; Desktop Auto-Synced</span>
+        <h2 id="table-section-heading" data-editable="true" contenteditable="true">📊 সেকশন অনুযায়ী সম্পূর্ণ প্রজেক্ট টেবিল (Section-Wise Responsive Step Index)</h2>
+        <span>Auto-Grouped by Section &amp; Step Order</span>
       </div>
       <div class="responsive-table-wrapper">
         <table class="project-table">
@@ -979,7 +1296,7 @@
             </tr>
           </thead>
           <tbody id="summary-table-body">
-            <!-- Auto-synced rows -->
+            <!-- Auto-synced section rows + step rows -->
           </tbody>
         </table>
       </div>
@@ -1009,11 +1326,18 @@
         <button type="button" class="btn btn-outline" id="btn-preview-panel">👁️ PREVIEW WEBSITE</button>
       </div>
 
+      <!-- Create Section from Floating Panel -->
+      <div class="editor-section">
+        <div class="editor-section-label">🗂️ CREATE NEW SECTION</div>
+        <input type="text" class="card-input" id="panel-new-section-input" placeholder="নতুন সেকশনের নাম লিখুন...">
+        <button type="button" class="btn btn-rose" id="btn-panel-add-section">➕ Add New Section</button>
+      </div>
+
       <!-- Header & Sub-header Quick Controls -->
       <div class="editor-section">
         <div class="editor-section-label">🏷️ HEADER &amp; SUB-HEADER</div>
         <input type="text" class="card-input" id="input-header-title" placeholder="Header Title">
-        <textarea class="card-textarea" id="input-header-subtitle" style="min-height:56px;" placeholder="Sub-header Description"></textarea>
+        <textarea class="card-textarea" id="input-header-subtitle" style="min-height:54px;" placeholder="Sub-header Description"></textarea>
       </div>
 
       <!-- Website Colors -->
@@ -1049,22 +1373,26 @@
 
 <script>
 (function() {
-  const STORAGE_KEY = 'spm_project_bookmark_studio_v1';
+  const STORAGE_KEY = 'spm_project_bookmark_studio_v2';
 
   const DEFAULT_STATE = {
     brandBadge: 'PROJECT BOOKMARK & ROADMAP',
     headerTitle: 'আমার প্রজেক্ট রোডম্যাপ ও বুকমার্ক তালিকা (Project Action Plan)',
-    headerSubtitle: 'প্রজেক্টটি সফলভাবে সম্পন্ন করার জন্য প্রয়োজনীয় প্রতিটি ধাপ, বিবরণ এবং গুরুত্বপূর্ণ ওয়েব লিংকসমূহ এখানে সাজানো রয়েছে।',
-    cardsSectionHeading: 'প্রজেক্টের ধাপসমূহ (Project Step Cards)',
-    tableSectionHeading: '📊 এক নজরে সম্পূর্ণ প্রজেক্ট টেবিল (Responsive Step Index)',
+    headerSubtitle: 'প্রজেক্টটি সফলভাবে সম্পন্ন করার জন্য প্রয়োজনীয় প্রতিটি সেকশন, ধাপ, বিবরণ এবং গুরুত্বপূর্ণ ওয়েব লিংকসমূহ এখানে সাজানো রয়েছে।',
+    tableSectionHeading: '📊 সেকশন অনুযায়ী সম্পূর্ণ প্রজেক্ট টেবিল (Section-Wise Responsive Step Index)',
     colors: {
       primary: '#26483c',
       accent: '#3582be',
       highlight: '#d2da7e'
     },
+    sections: [
+      { id: 'sec-1', title: 'Phase 1: পরিকল্পনা ও রিসার্চ (Planning & Research)' },
+      { id: 'sec-2', title: 'Phase 2: ডিজাইন ও বাস্তবায়ন (Design & Execution)' }
+    ],
     steps: [
       {
         id: 'step-1',
+        sectionId: 'sec-1',
         name: 'প্রজেক্ট পরিকল্পনা ও রিসার্চ (Project Planning & Research)',
         description: 'প্রজেক্টের মূল লক্ষ্য নির্ধারণ করা, প্রয়োজনীয় রিসোর্স সংগ্রহ করা এবং কাজের একটি প্রাথমিক রূপরেখা তৈরি করা।',
         buttonText: 'রিসার্চ ডকুমেন্ট দেখুন (Open Resource)',
@@ -1072,6 +1400,7 @@
       },
       {
         id: 'step-2',
+        sectionId: 'sec-2',
         name: 'ডিজাইন ও ডেভেলপমেন্ট (Design & Implementation)',
         description: 'মূল কাঠামো তৈরি করা, প্রতিটি ফিচার পরীক্ষা করা এবং চূড়ান্ত আউটপুট যাচাই করে নেওয়া।',
         buttonText: 'ওয়ার্কস্পেস ওপেন করুন (Launch Workspace)',
@@ -1081,14 +1410,25 @@
   };
 
   let state = loadState();
+  let draggedStepId = null;
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('spm_project_bookmark_studio_v1');
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.steps)) {
-          return Object.assign({}, DEFAULT_STATE, parsed);
+          const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          if (!Array.isArray(merged.sections) || merged.sections.length === 0) {
+            merged.sections = [{ id: 'sec-1', title: 'General Project Steps (সাধারণ ধাপসমূহ)' }];
+          }
+          const validSecIds = new Set(merged.sections.map(s => s.id));
+          merged.steps.forEach(st => {
+            if (!st.sectionId || !validSecIds.has(st.sectionId)) {
+              st.sectionId = merged.sections[0].id;
+            }
+          });
+          return merged;
         }
       }
     } catch (e) {}
@@ -1107,7 +1447,7 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2700);
   }
 
   function escapeHTML(str) {
@@ -1144,7 +1484,6 @@
     const hTitle = document.getElementById('header-title');
     const hSub = document.getElementById('header-subtitle');
     const bBadge = document.getElementById('brand-badge-text');
-    const cHead = document.getElementById('cards-section-heading');
     const tHead = document.getElementById('table-section-heading');
     const inTitle = document.getElementById('input-header-title');
     const inSub = document.getElementById('input-header-subtitle');
@@ -1152,153 +1491,389 @@
     if (bBadge && bBadge.textContent !== state.brandBadge) bBadge.textContent = state.brandBadge;
     if (hTitle && hTitle.textContent !== state.headerTitle) hTitle.textContent = state.headerTitle;
     if (hSub && hSub.textContent !== state.headerSubtitle) hSub.textContent = state.headerSubtitle;
-    if (cHead && cHead.textContent !== state.cardsSectionHeading) cHead.textContent = state.cardsSectionHeading;
     if (tHead && tHead.textContent !== state.tableSectionHeading) tHead.textContent = state.tableSectionHeading;
     if (inTitle && document.activeElement !== inTitle) inTitle.value = state.headerTitle;
     if (inSub && document.activeElement !== inSub) inSub.value = state.headerSubtitle;
   }
 
-  function renderTableOnly() {
-    const tbody = document.getElementById('summary-table-body');
-    const countEl = document.getElementById('total-steps-count');
-    if (countEl) countEl.textContent = state.steps.length;
-    if (!tbody) return;
-
-    tbody.innerHTML = state.steps.map((step, idx) => {
-      const num = idx + 1;
-      const safeUrl = sanitizeUrl(step.buttonLink);
-      const btnLabel = step.buttonText.trim() || 'Open Link';
-      const linkHtml = safeUrl
-        ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="table-link-pill">🔗 ${escapeHTML(btnLabel)} ↗</a>`
-        : `<span style="color:#7c918a; font-size:12.5px;">No link set</span>`;
-
-      return `
-        <tr>
-          <td data-label="Step#"><span class="cell-val"><span class="table-step-tag">Step #${num}</span></span></td>
-          <td data-label="Step Name"><span class="cell-val"><strong>${escapeHTML(step.name || 'Untitled Step')}</strong></span></td>
-          <td data-label="Step Description"><span class="cell-val">${escapeHTML(step.description || '—')}</span></td>
-          <td data-label="Clickable Link"><span class="cell-val">${linkHtml}</span></td>
-        </tr>
-      `;
-    }).join('');
+  // Get ordered steps grouped by section with continuous Step# numbering
+  function getGroupedStepsData() {
+    let globalCounter = 0;
+    return state.sections.map((sec, secIndex) => {
+      const secSteps = state.steps
+        .filter(st => st.sectionId === sec.id)
+        .map(st => {
+          globalCounter += 1;
+          return { step: st, stepNumber: globalCounter };
+        });
+      return {
+        section: sec,
+        secIndex,
+        items: secSteps
+      };
+    });
   }
 
-  function renderCards() {
-    const container = document.getElementById('cards-container');
+  function renderSectionManagerAndNav() {
+    const pillsContainer = document.getElementById('section-pills-container');
+    const jumpNav = document.getElementById('section-jump-nav');
+    const secCountEl = document.getElementById('total-sections-count');
+    const stepCountEl = document.getElementById('total-steps-count');
+
+    if (secCountEl) secCountEl.textContent = state.sections.length;
+    if (stepCountEl) stepCountEl.textContent = state.steps.length;
+
+    if (pillsContainer) {
+      pillsContainer.innerHTML = state.sections.map((sec, idx) => {
+        const count = state.steps.filter(s => s.sectionId === sec.id).length;
+        return `
+          <div class="section-chip">
+            <span>${escapeHTML(sec.title)}</span>
+            <span class="section-chip-count">${count}</span>
+            <button type="button" class="section-chip-btn" data-sec-action="up" data-sec-idx="${idx}" ${idx === 0 ? 'disabled style="opacity:0.4;"' : ''} title="Move Section Up">↑</button>
+            <button type="button" class="section-chip-btn" data-sec-action="down" data-sec-idx="${idx}" ${idx === state.sections.length - 1 ? 'disabled style="opacity:0.4;"' : ''} title="Move Section Down">↓</button>
+            <button type="button" class="section-chip-btn" data-sec-action="rename" data-sec-idx="${idx}" title="Rename Section">✎</button>
+            <button type="button" class="section-chip-btn del" data-sec-action="delete" data-sec-idx="${idx}" title="Delete Section">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (jumpNav) {
+      const linksHtml = state.sections.map(sec => {
+        const count = state.steps.filter(s => s.sectionId === sec.id).length;
+        return `<a href="#section-block-${escapeHTML(sec.id)}" class="section-jump-link">📂 ${escapeHTML(sec.title)} (${count})</a>`;
+      }).join('');
+      jumpNav.innerHTML = `<span class="section-nav-label">দ্রুত নেভিগেশন (Sections):</span> ${linksHtml}`;
+    }
+  }
+
+  function renderTableOnly() {
+    const tbody = document.getElementById('summary-table-body');
+    const secCountEl = document.getElementById('total-sections-count');
+    const stepCountEl = document.getElementById('total-steps-count');
+    if (secCountEl) secCountEl.textContent = state.sections.length;
+    if (stepCountEl) stepCountEl.textContent = state.steps.length;
+    if (!tbody) return;
+
+    const grouped = getGroupedStepsData();
+    let html = '';
+
+    grouped.forEach(({ section, items }) => {
+      html += `
+        <tr class="table-section-group-row">
+          <td colspan="4">
+            <div class="table-section-banner">
+              <span class="table-section-badge"><span class="table-section-dot"></span> 📂 ${escapeHTML(section.title)}</span>
+              <span class="table-section-meta">${items.length} টি ধাপ (Steps)</span>
+            </div>
+          </td>
+        </tr>
+      `;
+
+      if (items.length === 0) {
+        html += `
+          <tr class="data-row">
+            <td colspan="4" style="text-align:center; color:#6c827b; font-style:italic;">এই সেকশনে এখনো কোনো ধাপ যোগ করা হয়নি।</td>
+          </tr>
+        `;
+      } else {
+        items.forEach(({ step, stepNumber }) => {
+          const safeUrl = sanitizeUrl(step.buttonLink);
+          const btnLabel = step.buttonText.trim() || 'Open Link';
+          const linkHtml = safeUrl
+            ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="table-link-pill">🔗 ${escapeHTML(btnLabel)} ↗</a>`
+            : `<span style="color:#7c918a; font-size:12.5px;">No link set</span>`;
+
+          html += `
+            <tr class="data-row">
+              <td data-label="Step#"><span class="cell-val"><span class="table-step-tag">Step #${stepNumber}</span></span></td>
+              <td data-label="Step Name"><span class="cell-val"><strong>${escapeHTML(step.name || 'Untitled Step')}</strong></span></td>
+              <td data-label="Step Description"><span class="cell-val">${escapeHTML(step.description || '—')}</span></td>
+              <td data-label="Clickable Link"><span class="cell-val">${linkHtml}</span></td>
+            </tr>
+          `;
+        });
+      }
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function renderAll() {
+    const container = document.getElementById('sections-and-cards-container');
     if (!container) return;
 
     const isPreview = document.body.classList.contains('preview');
+    const grouped = getGroupedStepsData();
 
-    container.innerHTML = state.steps.map((step, idx) => {
-      const num = idx + 1;
-      const safeUrl = sanitizeUrl(step.buttonLink);
-      const btnText = step.buttonText.trim() || 'Open Resource Link';
+    container.innerHTML = grouped.map(({ section, items }) => {
+      const sectionOptionsHtml = state.sections.map(s =>
+        `<option value="${escapeHTML(s.id)}" ${s.id === section.id ? 'selected' : ''}>${escapeHTML(s.title)}</option>`
+      ).join('');
 
-      if (isPreview) {
-        return `
-          <article class="step-card">
-            <div class="step-card-header">
-              <span class="step-badge">📌 Step #${num}</span>
-              <span class="step-status-pill">BOOKMARK</span>
-            </div>
-            <div class="step-card-body">
-              <div class="field-group">
-                <span class="field-label">Step Name</span>
-                <h3 class="step-name-display">${escapeHTML(step.name || 'Untitled Step')}</h3>
-              </div>
-              <div class="field-group">
-                <span class="field-label">Step Description</span>
-                <p class="step-desc-display">${escapeHTML(step.description || '')}</p>
-              </div>
-              <div class="link-box-divider">
-                <span class="clickable-link-heading">CLICKABLE LINK (OPEN IN NEW WINDOW):</span>
-                ${safeUrl
-                  ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="step-cta-btn">🔗 ${escapeHTML(btnText)} ↗</a>`
-                  : `<span class="step-cta-btn disabled-link">🔗 No Link Configured</span>`
-                }
-              </div>
-            </div>
-          </article>
-        `;
-      }
+      const cardsHtml = items.length === 0
+        ? `<div class="empty-section-placeholder">এই সেকশনে কোনো কার্ড নেই। নিচের বাটন থেকে নতুন কার্ড যোগ করুন অথবা অন্য সেকশন থেকে কার্ড এখানে ড্র্যাগ করে আনুন।</div>`
+        : items.map(({ step, stepNumber }, idxInSection) => {
+            const safeUrl = sanitizeUrl(step.buttonLink);
+            const btnText = step.buttonText.trim() || 'Open Resource Link';
+
+            if (isPreview) {
+              return `
+                <article class="step-card">
+                  <div class="step-card-header">
+                    <span class="step-badge">📌 Step #${stepNumber}</span>
+                    <span class="step-status-pill">${escapeHTML(section.title)}</span>
+                  </div>
+                  <div class="step-card-body">
+                    <div class="field-group">
+                      <span class="field-label">Step Name</span>
+                      <h3 class="step-name-display">${escapeHTML(step.name || 'Untitled Step')}</h3>
+                    </div>
+                    <div class="field-group">
+                      <span class="field-label">Step Description</span>
+                      <p class="step-desc-display">${escapeHTML(step.description || '')}</p>
+                    </div>
+                    <div class="link-box-divider">
+                      <span class="clickable-link-heading">CLICKABLE LINK (OPEN IN NEW WINDOW):</span>
+                      ${safeUrl
+                        ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="step-cta-btn">🔗 ${escapeHTML(btnText)} ↗</a>`
+                        : `<span class="step-cta-btn disabled-link">🔗 No Link Configured</span>`
+                      }
+                    </div>
+                  </div>
+                </article>
+              `;
+            }
+
+            return `
+              <article class="step-card" data-step-id="${escapeHTML(step.id)}" data-section-id="${escapeHTML(section.id)}">
+                <div class="step-card-header draggable-header" draggable="true" data-drag-step-id="${escapeHTML(step.id)}" title="Drag header to rearrange or move between sections">
+                  <span class="step-badge"><span class="drag-grip-icon">⋮⋮</span> 📌 Step #${stepNumber}</span>
+                  <span class="step-status-pill" title="${escapeHTML(section.title)}">${escapeHTML(section.title)}</span>
+                </div>
+                <div class="step-card-body">
+                  <div class="field-group">
+                    <label class="field-label" for="step-sec-${escapeHTML(step.id)}">📂 Section (বিভাগ নির্বাচন)</label>
+                    <select id="step-sec-${escapeHTML(step.id)}" class="card-select" data-field="sectionId" data-step-id="${escapeHTML(step.id)}">
+                      ${sectionOptionsHtml}
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="step-name-${escapeHTML(step.id)}">Step Name</label>
+                    <input type="text" id="step-name-${escapeHTML(step.id)}" class="card-input" data-field="name" data-step-id="${escapeHTML(step.id)}" value="${escapeHTML(step.name)}" placeholder="ধাপের নাম লিখুন (Step Name)">
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="step-desc-${escapeHTML(step.id)}">Step Description</label>
+                    <textarea id="step-desc-${escapeHTML(step.id)}" class="card-textarea" data-field="description" data-step-id="${escapeHTML(step.id)}" placeholder="ধাপের বিস্তারিত বিবরণ লিখুন (Step Description)">${escapeHTML(step.description)}</textarea>
+                  </div>
+
+                  <div class="link-box-divider">
+                    <span class="clickable-link-heading">CLICKABLE LINK (TO BE OPENED IN A NEW WINDOW):</span>
+                    <div class="field-group">
+                      <label class="field-label" for="step-btntext-${escapeHTML(step.id)}">Button Text</label>
+                      <input type="text" id="step-btntext-${escapeHTML(step.id)}" class="card-input" data-field="buttonText" data-step-id="${escapeHTML(step.id)}" value="${escapeHTML(step.buttonText)}" placeholder="বাটনের লেখা (Button Text)">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="step-btnlink-${escapeHTML(step.id)}">Button Link (URL)</label>
+                      <input type="url" id="step-btnlink-${escapeHTML(step.id)}" class="card-input" data-field="buttonLink" data-step-id="${escapeHTML(step.id)}" value="${escapeHTML(step.buttonLink)}" placeholder="https://...">
+                    </div>
+                    <a href="${escapeHTML(safeUrl || '#')}" target="_blank" rel="noopener noreferrer" class="step-cta-btn ${safeUrl ? '' : 'disabled-link'}" id="live-preview-btn-${escapeHTML(step.id)}" onclick="${safeUrl ? '' : 'return false;'}">
+                      🔗 <span id="live-preview-btntext-${escapeHTML(step.id)}">${escapeHTML(btnText)}</span> ↗
+                    </a>
+                  </div>
+                </div>
+                <div class="card-admin-controls">
+                  <div class="reorder-btn-group">
+                    <button type="button" class="icon-btn-sm" data-action="move-up" data-step-id="${escapeHTML(step.id)}" ${idxInSection === 0 ? 'disabled' : ''} title="Move Earlier in Section">↑ আগে</button>
+                    <button type="button" class="icon-btn-sm" data-action="move-down" data-step-id="${escapeHTML(step.id)}" ${idxInSection === items.length - 1 ? 'disabled' : ''} title="Move Later in Section">↓ পরে</button>
+                  </div>
+                  <button type="button" class="icon-btn-sm icon-btn-danger" data-action="delete" data-step-id="${escapeHTML(step.id)}" title="Remove Step">🗑️ Remove</button>
+                </div>
+              </article>
+            `;
+          }).join('');
 
       return `
-        <article class="step-card" data-step-index="${idx}">
-          <div class="step-card-header">
-            <span class="step-badge">📌 Step #${num}</span>
-            <span class="step-status-pill">CARD ${num} OF ${state.steps.length}</span>
+        <section class="roadmap-section-block" id="section-block-${escapeHTML(section.id)}" data-drop-section-id="${escapeHTML(section.id)}">
+          <div class="section-heading-row">
+            <h2 class="section-title">
+              <span class="section-title-accent"></span>
+              <span ${isPreview ? '' : 'data-editable="true" contenteditable="true"'} data-section-title-id="${escapeHTML(section.id)}">${escapeHTML(section.title)}</span>
+              <span class="section-count-tag">${items.length} টি ধাপ</span>
+            </h2>
+            ${isPreview ? '' : `<button type="button" class="btn btn-primary editor-only-ui" data-add-card-section="${escapeHTML(section.id)}">➕ Add Card Here</button>`}
           </div>
-          <div class="step-card-body">
-            <div class="field-group">
-              <label class="field-label" for="step-name-${idx}">Step Name</label>
-              <input type="text" id="step-name-${idx}" class="card-input" data-field="name" data-idx="${idx}" value="${escapeHTML(step.name)}" placeholder="ধাপের নাম লিখুন (Step Name)">
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="step-desc-${idx}">Step Description</label>
-              <textarea id="step-desc-${idx}" class="card-textarea" data-field="description" data-idx="${idx}" placeholder="ধাপের বিস্তারিত বিবরণ লিখুন (Step Description)">${escapeHTML(step.description)}</textarea>
-            </div>
-
-            <div class="link-box-divider">
-              <span class="clickable-link-heading">CLICKABLE LINK (TO BE OPENED IN A NEW WINDOW):</span>
-              <div class="field-group">
-                <label class="field-label" for="step-btntext-${idx}">Button Text</label>
-                <input type="text" id="step-btntext-${idx}" class="card-input" data-field="buttonText" data-idx="${idx}" value="${escapeHTML(step.buttonText)}" placeholder="বাটনের লেখা (Button Text)">
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="step-btnlink-${idx}">Button Link (URL)</label>
-                <input type="url" id="step-btnlink-${idx}" class="card-input" data-field="buttonLink" data-idx="${idx}" value="${escapeHTML(step.buttonLink)}" placeholder="https://...">
-              </div>
-              <a href="${escapeHTML(safeUrl || '#')}" target="_blank" rel="noopener noreferrer" class="step-cta-btn ${safeUrl ? '' : 'disabled-link'}" id="live-preview-btn-${idx}" onclick="${safeUrl ? '' : 'return false;'}">
-                🔗 <span id="live-preview-btntext-${idx}">${escapeHTML(btnText)}</span> ↗
-              </a>
-            </div>
+          <div class="cards-grid">
+            ${cardsHtml}
           </div>
-          <div class="card-admin-controls">
-            <div>
-              <button type="button" class="icon-btn-sm" data-action="up" data-idx="${idx}" ${idx === 0 ? 'disabled style="opacity:0.45;"' : ''} title="Move Up">↑</button>
-              <button type="button" class="icon-btn-sm" data-action="down" data-idx="${idx}" ${idx === state.steps.length - 1 ? 'disabled style="opacity:0.45;"' : ''} title="Move Down">↓</button>
-            </div>
-            <button type="button" class="icon-btn-sm icon-btn-danger" data-action="delete" data-idx="${idx}" title="Remove Step">🗑️ Remove</button>
-          </div>
-        </article>
+        </section>
       `;
     }).join('');
 
+    renderSectionManagerAndNav();
     renderTableOnly();
   }
 
-  function addNewCard() {
+  function createNewSection(rawTitle) {
+    const title = String(rawTitle || '').trim();
+    if (!title) {
+      showToast('⚠️ অনুগ্রহ করে সেকশনের একটি নাম লিখুন।');
+      return false;
+    }
+    const newSec = {
+      id: 'sec-' + Date.now(),
+      title: title
+    };
+    state.sections.push(newSec);
+    saveState();
+    renderAll();
+    showToast(`✓ "${title}" সেকশন তৈরি হয়েছে!`);
+    return true;
+  }
+
+  function addNewCard(targetSectionId) {
+    const secId = targetSectionId && state.sections.some(s => s.id === targetSectionId)
+      ? targetSectionId
+      : state.sections[state.sections.length - 1].id;
+
     const nextNum = state.steps.length + 1;
     state.steps.push({
-      id: 'step-' + Date.now(),
+      id: 'step-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+      sectionId: secId,
       name: `নতুন প্রজেক্ট ধাপ #${nextNum} (New Step Title)`,
       description: 'এই ধাপে করণীয় কাজগুলোর সংক্ষিপ্ত বিবরণ ও নোট এখানে লিখুন।',
       buttonText: 'লিংক ওপেন করুন (Open Link)',
       buttonLink: 'https://example.com'
     });
     saveState();
-    renderCards();
-    showToast(`✓ Step #${nextNum} কার্ড যোগ করা হয়েছে!`);
+    renderAll();
+    const targetSec = state.sections.find(s => s.id === secId);
+    showToast(`✓ "${targetSec ? targetSec.title : 'Section'}"-এ নতুন কার্ড যোগ হয়েছে!`);
   }
 
-  // Event Delegation for Card Inputs & Controls
-  document.getElementById('cards-container').addEventListener('input', function(e) {
-    const target = e.target;
-    if (!target.dataset || target.dataset.idx === undefined) return;
-    const idx = parseInt(target.dataset.idx, 10);
-    const field = target.dataset.field;
-    if (!state.steps[idx] || !field) return;
+  // Reorder helper: move step before/after another step or into a section
+  function moveStepRelative(sourceId, targetId, targetSectionId) {
+    const srcIndex = state.steps.findIndex(s => s.id === sourceId);
+    if (srcIndex === -1) return;
+    const [movedItem] = state.steps.splice(srcIndex, 1);
 
-    state.steps[idx][field] = target.value;
+    if (targetId) {
+      const tgtIndex = state.steps.findIndex(s => s.id === targetId);
+      if (tgtIndex !== -1) {
+        movedItem.sectionId = state.steps[tgtIndex].sectionId;
+        state.steps.splice(tgtIndex, 0, movedItem);
+      } else {
+        if (targetSectionId) movedItem.sectionId = targetSectionId;
+        state.steps.push(movedItem);
+      }
+    } else if (targetSectionId) {
+      movedItem.sectionId = targetSectionId;
+      state.steps.push(movedItem);
+    }
+
+    saveState();
+    renderAll();
+    showToast('↕️ কার্ডের অবস্থান আপডেট হয়েছে এবং টেবিলে সিঙ্ক হয়েছে!');
+  }
+
+  // Section Management Events
+  document.getElementById('btn-create-section').addEventListener('click', function() {
+    const inp = document.getElementById('new-section-name-input');
+    if (createNewSection(inp.value)) inp.value = '';
+  });
+
+  document.getElementById('new-section-name-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (createNewSection(this.value)) this.value = '';
+    }
+  });
+
+  document.getElementById('btn-panel-add-section').addEventListener('click', function() {
+    const inp = document.getElementById('panel-new-section-input');
+    if (createNewSection(inp.value)) inp.value = '';
+  });
+
+  document.getElementById('section-pills-container').addEventListener('click', function(e) {
+    const btn = e.target.closest('[data-sec-action]');
+    if (!btn) return;
+    const idx = parseInt(btn.dataset.secIdx, 10);
+    const action = btn.dataset.secAction;
+    const sec = state.sections[idx];
+    if (!sec) return;
+
+    if (action === 'up' && idx > 0) {
+      const tmp = state.sections[idx - 1];
+      state.sections[idx - 1] = sec;
+      state.sections[idx] = tmp;
+      saveState();
+      renderAll();
+      showToast('↑ সেকশন উপরে নেওয়া হয়েছে।');
+    } else if (action === 'down' && idx < state.sections.length - 1) {
+      const tmp = state.sections[idx + 1];
+      state.sections[idx + 1] = sec;
+      state.sections[idx] = tmp;
+      saveState();
+      renderAll();
+      showToast('↓ সেকশন নিচে নেওয়া হয়েছে।');
+    } else if (action === 'rename') {
+      const updated = prompt('সেকশনের নতুন নাম লিখুন:', sec.title);
+      if (updated && updated.trim()) {
+        sec.title = updated.trim();
+        saveState();
+        renderAll();
+        showToast('✓ সেকশনের নাম পরিবর্তন হয়েছে!');
+      }
+    } else if (action === 'delete') {
+      if (state.sections.length <= 1) {
+        showToast('⚠️ অন্তত একটি সেকশন থাকতে হবে।');
+        return;
+      }
+      const fallbackId = idx === 0 ? state.sections[1].id : state.sections[0].id;
+      state.steps.forEach(st => {
+        if (st.sectionId === sec.id) st.sectionId = fallbackId;
+      });
+      state.sections.splice(idx, 1);
+      saveState();
+      renderAll();
+      showToast('🗑️ সেকশন মুছে ফেলা হয়েছে এবং কার্ডগুলো অন্য সেকশনে স্থানান্তরিত হয়েছে।');
+    }
+  });
+
+  // Card Field Inputs & Section Dropdown Changes
+  const mainSectionsContainer = document.getElementById('sections-and-cards-container');
+
+  mainSectionsContainer.addEventListener('input', function(e) {
+    const target = e.target;
+
+    // Inline Section Title Edit
+    if (target.dataset && target.dataset.sectionTitleId) {
+      const sec = state.sections.find(s => s.id === target.dataset.sectionTitleId);
+      if (sec) {
+        sec.title = target.textContent.trim() || 'Untitled Section';
+        saveState();
+        renderSectionManagerAndNav();
+        renderTableOnly();
+      }
+      return;
+    }
+
+    if (!target.dataset || !target.dataset.stepId || !target.dataset.field) return;
+    const step = state.steps.find(s => s.id === target.dataset.stepId);
+    if (!step) return;
+
+    const field = target.dataset.field;
+    step[field] = target.value;
     saveState();
 
-    // Update live preview button inside card without losing input focus
     if (field === 'buttonText') {
-      const span = document.getElementById(`live-preview-btntext-${idx}`);
+      const span = document.getElementById(`live-preview-btntext-${step.id}`);
       if (span) span.textContent = target.value.trim() || 'Open Resource Link';
     } else if (field === 'buttonLink') {
-      const btn = document.getElementById(`live-preview-btn-${idx}`);
+      const btn = document.getElementById(`live-preview-btn-${step.id}`);
       const safe = sanitizeUrl(target.value);
       if (btn) {
         btn.href = safe || '#';
@@ -1309,34 +1884,117 @@
     renderTableOnly();
   });
 
-  document.getElementById('cards-container').addEventListener('click', function(e) {
-    const btn = e.target.closest('[data-action]');
-    if (!btn) return;
-    const idx = parseInt(btn.dataset.idx, 10);
-    const action = btn.dataset.action;
+  mainSectionsContainer.addEventListener('change', function(e) {
+    const target = e.target;
+    if (target.dataset && target.dataset.field === 'sectionId' && target.dataset.stepId) {
+      const step = state.steps.find(s => s.id === target.dataset.stepId);
+      if (step) {
+        step.sectionId = target.value;
+        saveState();
+        renderAll();
+        const sec = state.sections.find(s => s.id === target.value);
+        showToast(`📂 কার্ডটি "${sec ? sec.title : 'Section'}"-এ স্থানান্তরিত হয়েছে!`);
+      }
+    }
+  });
+
+  // Card Buttons (Add Card Here, Move Up/Down, Delete)
+  mainSectionsContainer.addEventListener('click', function(e) {
+    const addSecBtn = e.target.closest('[data-add-card-section]');
+    if (addSecBtn) {
+      addNewCard(addSecBtn.dataset.addCardSection);
+      return;
+    }
+
+    const actionBtn = e.target.closest('[data-action]');
+    if (!actionBtn) return;
+
+    const stepId = actionBtn.dataset.stepId;
+    const action = actionBtn.dataset.action;
+    const step = state.steps.find(s => s.id === stepId);
+    if (!step) return;
 
     if (action === 'delete') {
       if (state.steps.length <= 1) {
         showToast('⚠️ অন্তত একটি Step Card থাকতে হবে।');
         return;
       }
-      state.steps.splice(idx, 1);
+      state.steps = state.steps.filter(s => s.id !== stepId);
       saveState();
-      renderCards();
+      renderAll();
       showToast('🗑️ কার্ড মুছে ফেলা হয়েছে।');
-    } else if (action === 'up' && idx > 0) {
-      const temp = state.steps[idx - 1];
-      state.steps[idx - 1] = state.steps[idx];
-      state.steps[idx] = temp;
+    } else if (action === 'move-up' || action === 'move-down') {
+      const sameSecSteps = state.steps.filter(s => s.sectionId === step.sectionId);
+      const posInSec = sameSecSteps.findIndex(s => s.id === stepId);
+      const swapPos = action === 'move-up' ? posInSec - 1 : posInSec + 1;
+      if (swapPos < 0 || swapPos >= sameSecSteps.length) return;
+
+      const otherStep = sameSecSteps[swapPos];
+      const globalIdxA = state.steps.findIndex(s => s.id === step.id);
+      const globalIdxB = state.steps.findIndex(s => s.id === otherStep.id);
+
+      const temp = state.steps[globalIdxA];
+      state.steps[globalIdxA] = state.steps[globalIdxB];
+      state.steps[globalIdxB] = temp;
+
       saveState();
-      renderCards();
-    } else if (action === 'down' && idx < state.steps.length - 1) {
-      const temp = state.steps[idx + 1];
-      state.steps[idx + 1] = state.steps[idx];
-      state.steps[idx] = temp;
-      saveState();
-      renderCards();
+      renderAll();
+      showToast(action === 'move-up' ? '↑ কার্ড উপরে নেওয়া হয়েছে!' : '↓ কার্ড নিচে নেওয়া হয়েছে!');
     }
+  });
+
+  // Drag & Drop Card Rearranging (Within & Across Sections)
+  mainSectionsContainer.addEventListener('dragstart', function(e) {
+    const header = e.target.closest('[data-drag-step-id]');
+    if (!header) return;
+    draggedStepId = header.dataset.dragStepId;
+    const card = header.closest('.step-card');
+    if (card) card.classList.add('dragging-card');
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', draggedStepId);
+    }
+  });
+
+  mainSectionsContainer.addEventListener('dragend', function() {
+    draggedStepId = null;
+    document.querySelectorAll('.dragging-card').forEach(el => el.classList.remove('dragging-card'));
+    document.querySelectorAll('.drag-over-card').forEach(el => el.classList.remove('drag-over-card'));
+    document.querySelectorAll('.drag-over-section').forEach(el => el.classList.remove('drag-over-section'));
+  });
+
+  mainSectionsContainer.addEventListener('dragover', function(e) {
+    if (!draggedStepId) return;
+    e.preventDefault();
+    const targetCard = e.target.closest('.step-card');
+    const targetSec = e.target.closest('.roadmap-section-block');
+
+    document.querySelectorAll('.drag-over-card').forEach(el => {
+      if (el !== targetCard) el.classList.remove('drag-over-card');
+    });
+    document.querySelectorAll('.drag-over-section').forEach(el => {
+      if (el !== targetSec) el.classList.remove('drag-over-section');
+    });
+
+    if (targetCard && targetCard.dataset.stepId !== draggedStepId) {
+      targetCard.classList.add('drag-over-card');
+    } else if (targetSec) {
+      targetSec.classList.add('drag-over-section');
+    }
+  });
+
+  mainSectionsContainer.addEventListener('drop', function(e) {
+    if (!draggedStepId) return;
+    e.preventDefault();
+    const targetCard = e.target.closest('.step-card');
+    const targetSec = e.target.closest('.roadmap-section-block');
+
+    if (targetCard && targetCard.dataset.stepId && targetCard.dataset.stepId !== draggedStepId) {
+      moveStepRelative(draggedStepId, targetCard.dataset.stepId, targetCard.dataset.sectionId);
+    } else if (targetSec && targetSec.dataset.dropSectionId) {
+      moveStepRelative(draggedStepId, null, targetSec.dataset.dropSectionId);
+    }
+    draggedStepId = null;
   });
 
   // Inline ContentEditable Header Sync
@@ -1344,7 +2002,6 @@
     { id: 'brand-badge-text', key: 'brandBadge' },
     { id: 'header-title', key: 'headerTitle' },
     { id: 'header-subtitle', key: 'headerSubtitle' },
-    { id: 'cards-section-heading', key: 'cardsSectionHeading' },
     { id: 'table-section-heading', key: 'tableSectionHeading' }
   ];
 
@@ -1398,7 +2055,7 @@
     document.body.classList.add('preview');
     document.body.classList.remove('editable-active');
     document.querySelectorAll('[data-editable]').forEach(el => el.setAttribute('contenteditable', 'false'));
-    renderCards();
+    renderAll();
     showToast('👁️ Preview Mode চালু — পুনরায় এডিট করতে নিচের EDIT MY WEBSITE বাটনে ক্লিক করুন।');
   }
 
@@ -1406,7 +2063,7 @@
     document.body.classList.remove('preview');
     document.body.classList.add('editable-active');
     document.querySelectorAll('[data-editable]').forEach(el => el.setAttribute('contenteditable', 'true'));
-    renderCards();
+    renderAll();
   }
 
   document.getElementById('edit-launch').addEventListener('click', function() {
@@ -1418,10 +2075,9 @@
   document.getElementById('btn-preview-panel').addEventListener('click', enterPreviewMode);
   document.getElementById('btn-preview-bar').addEventListener('click', enterPreviewMode);
 
-  // Add Card Buttons
-  document.getElementById('btn-add-card-top').addEventListener('click', addNewCard);
-  document.getElementById('btn-add-card-inline').addEventListener('click', addNewCard);
-  document.getElementById('btn-add-card-panel').addEventListener('click', addNewCard);
+  // Global Add Card Buttons
+  document.getElementById('btn-add-card-top').addEventListener('click', () => addNewCard());
+  document.getElementById('btn-add-card-panel').addEventListener('click', () => addNewCard());
 
   // Draggable Editor Panel (Mouse + Touch)
   (function initDrag() {
@@ -1481,52 +2137,85 @@
 
   // Clean Live HTML Generator (Physically Removes All Editor Elements, Styles & Scripts)
   function buildCleanLiveHTML() {
-    const cardsMarkup = state.steps.map((step, idx) => {
-      const num = idx + 1;
-      const safeUrl = sanitizeUrl(step.buttonLink);
-      const btnText = step.buttonText.trim() || 'Open Resource Link';
+    const grouped = getGroupedStepsData();
+
+    const jumpNavLinks = grouped.map(({ section, items }) =>
+      `<a href="#section-block-${escapeHTML(section.id)}" class="section-jump-link">📂 ${escapeHTML(section.title)} (${items.length})</a>`
+    ).join('\n      ');
+
+    const sectionsMarkup = grouped.map(({ section, items }) => {
+      const cardsHtml = items.map(({ step, stepNumber }) => {
+        const safeUrl = sanitizeUrl(step.buttonLink);
+        const btnText = step.buttonText.trim() || 'Open Resource Link';
+        return `
+        <article class="step-card">
+          <div class="step-card-header">
+            <span class="step-badge">📌 Step #${stepNumber}</span>
+            <span class="step-status-pill">${escapeHTML(section.title)}</span>
+          </div>
+          <div class="step-card-body">
+            <div class="field-group">
+              <span class="field-label">Step Name</span>
+              <h3 class="step-name-display">${escapeHTML(step.name || 'Untitled Step')}</h3>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Step Description</span>
+              <p class="step-desc-display">${escapeHTML(step.description || '')}</p>
+            </div>
+            <div class="link-box-divider">
+              <span class="clickable-link-heading">CLICKABLE LINK (OPEN IN NEW WINDOW):</span>
+              ${safeUrl
+                ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="step-cta-btn">🔗 ${escapeHTML(btnText)} ↗</a>`
+                : `<span class="step-cta-btn disabled-link">🔗 No Link Provided</span>`
+              }
+            </div>
+          </div>
+        </article>`;
+      }).join('\n');
+
       return `
-      <article class="step-card">
-        <div class="step-card-header">
-          <span class="step-badge">📌 Step #${num}</span>
-          <span class="step-status-pill">STEP ${num} OF ${state.steps.length}</span>
-        </div>
-        <div class="step-card-body">
-          <div class="field-group">
-            <span class="field-label">Step Name</span>
-            <h3 class="step-name-display">${escapeHTML(step.name || 'Untitled Step')}</h3>
-          </div>
-          <div class="field-group">
-            <span class="field-label">Step Description</span>
-            <p class="step-desc-display">${escapeHTML(step.description || '')}</p>
-          </div>
-          <div class="link-box-divider">
-            <span class="clickable-link-heading">CLICKABLE LINK (OPEN IN NEW WINDOW):</span>
-            ${safeUrl
-              ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="step-cta-btn">🔗 ${escapeHTML(btnText)} ↗</a>`
-              : `<span class="step-cta-btn disabled-link">🔗 No Link Provided</span>`
-            }
-          </div>
-        </div>
-      </article>`;
+    <section class="roadmap-section-block" id="section-block-${escapeHTML(section.id)}">
+      <div class="section-heading-row">
+        <h2 class="section-title">
+          <span class="section-title-accent"></span>
+          <span>${escapeHTML(section.title)}</span>
+          <span class="section-count-tag">${items.length} টি ধাপ</span>
+        </h2>
+      </div>
+      <div class="cards-grid">
+${cardsHtml}
+      </div>
+    </section>`;
     }).join('\n');
 
-    const rowsMarkup = state.steps.map((step, idx) => {
-      const num = idx + 1;
-      const safeUrl = sanitizeUrl(step.buttonLink);
-      const btnText = step.buttonText.trim() || 'Open Link';
-      const linkCell = safeUrl
-        ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="table-link-pill">🔗 ${escapeHTML(btnText)} ↗</a>`
-        : `<span style="color:#7c918a;font-size:12.5px;">—</span>`;
+    let rowsMarkup = '';
+    grouped.forEach(({ section, items }) => {
+      rowsMarkup += `
+          <tr class="table-section-group-row">
+            <td colspan="4">
+              <div class="table-section-banner">
+                <span class="table-section-badge"><span class="table-section-dot"></span> 📂 ${escapeHTML(section.title)}</span>
+                <span class="table-section-meta">${items.length} টি ধাপ (Steps)</span>
+              </div>
+            </td>
+          </tr>`;
 
-      return `
-          <tr>
-            <td data-label="Step#"><span class="cell-val"><span class="table-step-tag">Step #${num}</span></span></td>
+      items.forEach(({ step, stepNumber }) => {
+        const safeUrl = sanitizeUrl(step.buttonLink);
+        const btnText = step.buttonText.trim() || 'Open Link';
+        const linkCell = safeUrl
+          ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="table-link-pill">🔗 ${escapeHTML(btnText)} ↗</a>`
+          : `<span style="color:#7c918a;font-size:12.5px;">—</span>`;
+
+        rowsMarkup += `
+          <tr class="data-row">
+            <td data-label="Step#"><span class="cell-val"><span class="table-step-tag">Step #${stepNumber}</span></span></td>
             <td data-label="Step Name"><span class="cell-val"><strong>${escapeHTML(step.name || 'Untitled Step')}</strong></span></td>
             <td data-label="Step Description"><span class="cell-val">${escapeHTML(step.description || '—')}</span></td>
             <td data-label="Clickable Link"><span class="cell-val">${linkCell}</span></td>
           </tr>`;
-    }).join('\n');
+      });
+    });
 
     return `<!DOCTYPE html>
 <html lang="bn">
@@ -1552,6 +2241,7 @@
     --font-bengali: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', 'Vrinda', 'Bangla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: var(--font-bengali);
     font-size: 14px;
@@ -1588,7 +2278,7 @@
     pointer-events: none;
   }
   .header-inner {
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
     position: relative;
     z-index: 2;
@@ -1647,7 +2337,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
+    gap: 0.85rem;
     margin-top: 0.65rem;
     padding-top: 0.85rem;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -1658,26 +2348,71 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(255, 255, 255, 0.08);
-    padding: 0.25rem 0.7rem;
+    background: rgba(255, 255, 255, 0.09);
+    padding: 0.28rem 0.75rem;
     border-radius: 6px;
   }
   .main-container {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1140px;
     margin: -1.4rem auto 2.5rem;
     padding: 0 1.25rem;
     position: relative;
     z-index: 5;
     flex: 1;
   }
-  .section-heading-row {
-    margin-bottom: 1.15rem;
+  .section-nav-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
     background: rgba(255, 255, 255, 0.94);
-    padding: 0.85rem 1.15rem;
+    padding: 0.75rem 1rem;
     border-radius: 12px;
     border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-card);
+  }
+  .section-nav-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--sage-corporate);
+    margin-right: 0.25rem;
+  }
+  .section-jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #eef4f1;
+    color: var(--forest-deep);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0.32rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(38, 72, 60, 0.16);
+    transition: all 0.16s ease;
+  }
+  .section-jump-link:hover {
+    background: var(--forest-deep);
+    color: var(--chartreuse-glow);
+  }
+  .roadmap-section-block {
+    margin-bottom: 2.25rem;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(38, 72, 60, 0.11);
+    border-radius: 18px;
+    padding: 1.25rem;
+  }
+  .section-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(38, 72, 60, 0.12);
   }
   .section-title {
     font-size: 1.22rem;
@@ -1694,11 +2429,18 @@
     background: linear-gradient(180deg, var(--rose-accent), var(--royal-azure));
     display: inline-block;
   }
+  .section-count-tag {
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--forest-deep);
+    color: var(--chartreuse-glow);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+  }
   .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 1.35rem;
-    margin-bottom: 2.5rem;
+    gap: 1.3rem;
   }
   .step-card {
     background: var(--surface-card);
@@ -1742,6 +2484,10 @@
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.16);
     color: #ffffff;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .step-card-body {
     padding: 1.2rem;
@@ -1880,11 +2626,51 @@
     border-bottom: 1px solid var(--border-subtle);
     vertical-align: top;
   }
-  .project-table tbody tr:nth-child(even) {
+  .project-table tbody tr.data-row:nth-child(even) {
     background-color: #f8fbfa;
   }
-  .project-table tbody tr:hover {
+  .project-table tbody tr.data-row:hover {
     background-color: rgba(210, 218, 126, 0.16);
+  }
+  .project-table tbody tr.table-section-group-row td {
+    background: linear-gradient(90deg, rgba(38, 72, 60, 0.11) 0%, rgba(93, 141, 127, 0.08) 65%, rgba(250, 114, 220, 0.09) 100%);
+    border-top: 2px solid var(--sage-corporate);
+    border-bottom: 1.5px solid rgba(38, 72, 60, 0.22);
+    padding: 0.7rem 1rem;
+    font-weight: 800;
+    color: var(--forest-deep);
+  }
+  .table-section-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .table-section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--forest-deep);
+  }
+  .table-section-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--rose-accent);
+    border: 1.5px solid var(--forest-deep);
+    display: inline-block;
+  }
+  .table-section-meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sage-corporate);
+    background: #ffffff;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(38, 72, 60, 0.16);
   }
   .table-step-tag {
     display: inline-block;
@@ -1916,7 +2702,21 @@
     }
     .project-table thead { display: none; }
     .project-table tbody { padding: 0.75rem; background: #f3f7f5; }
-    .project-table tbody tr {
+    .project-table tbody tr.table-section-group-row {
+      margin: 0.9rem 0 0.6rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--sage-corporate);
+    }
+    .project-table tbody tr.table-section-group-row:first-child { margin-top: 0; }
+    .project-table tbody tr.table-section-group-row td {
+      display: block;
+      text-align: left;
+      border: none;
+      padding: 0.65rem 0.85rem;
+    }
+    .project-table tbody tr.table-section-group-row td::before { display: none; }
+    .project-table tbody tr.data-row {
       margin-bottom: 0.85rem;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
@@ -1924,7 +2724,7 @@
       padding: 0.5rem 0.75rem;
       box-shadow: 0 3px 10px rgba(38, 72, 60, 0.06);
     }
-    .project-table td {
+    .project-table tbody tr.data-row td {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -1933,8 +2733,8 @@
       border-bottom: 1px dashed rgba(38, 72, 60, 0.14);
       text-align: right;
     }
-    .project-table td:last-child { border-bottom: none; }
-    .project-table td::before {
+    .project-table tbody tr.data-row td:last-child { border-bottom: none; }
+    .project-table tbody tr.data-row td::before {
       content: attr(data-label);
       font-weight: 800;
       font-size: 12px;
@@ -1944,7 +2744,7 @@
       flex-shrink: 0;
       max-width: 42%;
     }
-    .project-table td .cell-val { text-align: right; word-break: break-word; }
+    .project-table tbody tr.data-row td .cell-val { text-align: right; word-break: break-word; }
   }
   .site-footer {
     background: linear-gradient(135deg, #1b362d 0%, var(--forest-deep) 100%);
@@ -1973,6 +2773,7 @@
       <h1 class="site-title">${escapeHTML(state.headerTitle)}</h1>
       <p class="site-subtitle">${escapeHTML(state.headerSubtitle)}</p>
       <div class="header-meta-strip">
+        <span class="meta-badge">📂 মোট সেকশন (Sections): <strong>${state.sections.length}</strong></span>
         <span class="meta-badge">📌 মোট ধাপ (Total Steps): <strong>${state.steps.length}</strong></span>
         <span class="meta-badge">🌐 অফলাইন ও মোবাইল রেসপন্সিভ (100% Responsive)</span>
       </div>
@@ -1980,18 +2781,17 @@
   </header>
 
   <main class="main-container">
-    <div class="section-heading-row">
-      <h2 class="section-title"><span class="section-title-accent"></span> ${escapeHTML(state.cardsSectionHeading)}</h2>
-    </div>
+    <nav class="section-nav-strip" aria-label="Section Quick Navigation">
+      <span class="section-nav-label">দ্রুত নেভিগেশন (Sections):</span>
+      ${jumpNavLinks}
+    </nav>
 
-    <div class="cards-grid">
-${cardsMarkup}
-    </div>
+${sectionsMarkup}
 
     <section class="table-section" aria-label="Project Steps Overview Table">
       <div class="table-header-bar">
         <h2>${escapeHTML(state.tableSectionHeading)}</h2>
-        <span>Total Steps: ${state.steps.length}</span>
+        <span>Total Sections: ${state.sections.length} | Total Steps: ${state.steps.length}</span>
       </div>
       <div class="responsive-table-wrapper">
         <table class="project-table">
@@ -2042,7 +2842,7 @@ ${rowsMarkup}
   // Initial Render
   applyColors();
   syncHeaderInputs();
-  renderCards();
+  renderAll();
 })();
 </script>
 </body>
